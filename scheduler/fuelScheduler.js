@@ -1,5 +1,6 @@
 const cron = require('node-cron');
 const { getFuelPrices, getVariation } = require('../utils/fuelScraper');
+const mailer = require('../utils/mailer');
 
 function scheduleFuelUpdate(db) {
   // Exécuter le 2 de chaque mois à 8h
@@ -57,6 +58,14 @@ function scheduleFuelUpdate(db) {
 
       const id = await db.addPrice(priceData);
       console.log(`✅ Prix mis à jour avec succès (ID: ${id})`);
+
+      try {
+        mailer.sendNewPriceNotification(priceData).then(sent => {
+          if (sent) console.log('Notification email envoyée (scheduler)');
+        }).catch(err => console.error('Notification email échouée (scheduler):', err));
+      } catch (e) {
+        console.error('Erreur notification email (scheduler):', e.message);
+      }
     } catch (error) {
       console.error('❌ ERREUR mise à jour planifiée:', error.message);
     }

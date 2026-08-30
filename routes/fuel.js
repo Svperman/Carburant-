@@ -1,5 +1,6 @@
 const express = require('express');
 const { getFuelPrices, safe, getVariation } = require('../utils/fuelScraper');
+const mailer = require('../utils/mailer');
 
 module.exports = (db) => {
   const router = express.Router();
@@ -80,6 +81,15 @@ module.exports = (db) => {
       };
 
       const id = await db.addPrice(priceData);
+
+      // Envoyer une notification par email si configurée (async, non bloquante)
+      try {
+        mailer.sendNewPriceNotification(priceData).then(sent => {
+          if (sent) console.log('Notification email envoyée');
+        }).catch(err => console.error('Notification email échouée:', err));
+      } catch (e) {
+        console.error('Erreur notification email:', e.message);
+      }
 
       res.json({
         success: true,
