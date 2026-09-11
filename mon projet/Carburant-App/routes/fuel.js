@@ -36,6 +36,7 @@ module.exports = (db) => {
       error: 'Méthode GET non autorisée',
       message: 'Utilisez une requête POST pour lancer la mise à jour.'
     });
+  });
   // Route pour tester l'envoi d'email de notification
   router.post('/test-email', async (req, res) => {
     try {

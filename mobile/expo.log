@@ -1,0 +1,493 @@
+Starting project at /home/samuel/Carburant-/mobile
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+Waiting on http://localhost:8081
+
+Logs for your project will appear below.
+iOS Bundled 35367ms node_modules/expo-router/entry.js (1677 modules)
+ ERROR  SyntaxError: /home/samuel/Carburant-/mobile/src/app/index.tsx: Expected corresponding JSX closing tag for <ScrollView>. (46:4)
+
+  44 |         </Text>
+  45 |       </View>
+> 46 |     </View>
+     |     ^
+  47 |   );
+  48 | }
+  49 |
+    at constructor (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:369:19)
+    at TypeScriptParserMixin.raise (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6620:19)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4743:16)
+    at TypeScriptParserMixin.jsxParseElement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4765:17)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4775:19)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:39
+    at TypeScriptParserMixin.tryParse (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6928:20)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12455:12)
+    at TypeScriptParserMixin.parseMaybeAssignAllowIn (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:17)
+    at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12522:17)
+    at TypeScriptParserMixin.parseParenAndDistinguishExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11701:28)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11357:23)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4780:20)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9807:20)
+    at TypeScriptParserMixin.parseExpressionBase (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10805:23)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12450:16)
+    at TypeScriptParserMixin.parseExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:17)
+    at TypeScriptParserMixin.parseReturnStatement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13171:28)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12827:21)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9529:18)
+    at TypeScriptParserMixin.parseStatementLike (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12796:17)
+    at TypeScriptParserMixin.parseStatementListItem (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12776:17)
+    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13345:61)
+    at TypeScriptParserMixin.parseBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13338:10)
+    at TypeScriptParserMixin.parseBlock (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13326:10)
+    at TypeScriptParserMixin.parseFunctionBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12129:24)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12115:10)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9193:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13474:12
+    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12432:14)
+    at TypeScriptParserMixin.parseFunction (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13473:10)
+ ERROR  SyntaxError: /home/samuel/Carburant-/mobile/src/app/index.tsx: Expected corresponding JSX closing tag for <View>. (45:6)
+
+  43 |           {loading ? "Chargement des prix..." : error ? `Erreur : ${error}` : fuel ? `Gazole : ${fuel.gazole} €/L | SP95 : ${fuel.sp95} €/L` : "Impossible de récupérer les prix."}
+  44 |         </Text>
+> 45 |       </ScrollView>
+     |       ^
+  46 |     </ScrollView>
+  47 |   );
+  48 | }
+    at constructor (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:369:19)
+    at TypeScriptParserMixin.raise (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6620:19)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4743:16)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4714:32)
+    at TypeScriptParserMixin.jsxParseElement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4765:17)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4775:19)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:39
+    at TypeScriptParserMixin.tryParse (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6928:20)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12455:12)
+    at TypeScriptParserMixin.parseMaybeAssignAllowIn (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:17)
+    at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12522:17)
+    at TypeScriptParserMixin.parseParenAndDistinguishExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11701:28)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11357:23)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4780:20)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9807:20)
+    at TypeScriptParserMixin.parseExpressionBase (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10805:23)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12450:16)
+    at TypeScriptParserMixin.parseExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:17)
+    at TypeScriptParserMixin.parseReturnStatement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13171:28)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12827:21)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9529:18)
+    at TypeScriptParserMixin.parseStatementLike (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12796:17)
+    at TypeScriptParserMixin.parseStatementListItem (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12776:17)
+    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13345:61)
+    at TypeScriptParserMixin.parseBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13338:10)
+    at TypeScriptParserMixin.parseBlock (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13326:10)
+    at TypeScriptParserMixin.parseFunctionBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12129:24)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12115:10)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9193:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13474:12
+    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12432:14)
+ ERROR  SyntaxError: /home/samuel/Carburant-/mobile/src/app/index.tsx: Expected corresponding JSX closing tag for <View>. (73:6)
+
+  71 |           <Text style={styles.emptyText}>Impossible de récupérer les prix.</Text>
+  72 |         )}
+> 73 |       </ScrollView>
+     |       ^
+  74 |     </ScrollView>
+  75 |   );
+  76 | }
+    at constructor (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:369:19)
+    at TypeScriptParserMixin.raise (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6620:19)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4743:16)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4714:32)
+    at TypeScriptParserMixin.jsxParseElement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4765:17)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4775:19)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:39
+    at TypeScriptParserMixin.tryParse (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6928:20)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12455:12)
+    at TypeScriptParserMixin.parseMaybeAssignAllowIn (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:17)
+    at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12522:17)
+    at TypeScriptParserMixin.parseParenAndDistinguishExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11701:28)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11357:23)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4780:20)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9807:20)
+    at TypeScriptParserMixin.parseExpressionBase (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10805:23)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12450:16)
+    at TypeScriptParserMixin.parseExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:17)
+    at TypeScriptParserMixin.parseReturnStatement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13171:28)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12827:21)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9529:18)
+    at TypeScriptParserMixin.parseStatementLike (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12796:17)
+    at TypeScriptParserMixin.parseStatementListItem (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12776:17)
+    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13345:61)
+    at TypeScriptParserMixin.parseBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13338:10)
+    at TypeScriptParserMixin.parseBlock (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13326:10)
+    at TypeScriptParserMixin.parseFunctionBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12129:24)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12115:10)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9193:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13474:12
+    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12432:14)
+ ERROR  SyntaxError: /home/samuel/Carburant-/mobile/src/app/index.tsx: Expected corresponding JSX closing tag for <View>. (73:6)
+
+  71 |           <Text style={styles.emptyText}>Impossible de récupérer les prix.</Text>
+  72 |         )}
+> 73 |       </ScrollView>
+     |       ^
+  74 |     </ScrollView>
+  75 |   );
+  76 | }
+    at constructor (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:369:19)
+    at TypeScriptParserMixin.raise (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6620:19)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4743:16)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4714:32)
+    at TypeScriptParserMixin.jsxParseElement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4765:17)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4775:19)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:39
+    at TypeScriptParserMixin.tryParse (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6928:20)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12455:12)
+    at TypeScriptParserMixin.parseMaybeAssignAllowIn (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:17)
+    at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12522:17)
+    at TypeScriptParserMixin.parseParenAndDistinguishExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11701:28)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11357:23)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4780:20)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9807:20)
+    at TypeScriptParserMixin.parseExpressionBase (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10805:23)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12450:16)
+    at TypeScriptParserMixin.parseExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:17)
+    at TypeScriptParserMixin.parseReturnStatement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13171:28)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12827:21)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9529:18)
+    at TypeScriptParserMixin.parseStatementLike (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12796:17)
+    at TypeScriptParserMixin.parseStatementListItem (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12776:17)
+    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13345:61)
+    at TypeScriptParserMixin.parseBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13338:10)
+    at TypeScriptParserMixin.parseBlock (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13326:10)
+    at TypeScriptParserMixin.parseFunctionBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12129:24)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12115:10)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9193:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13474:12
+    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12432:14)
+ ERROR  SyntaxError: /home/samuel/Carburant-/mobile/src/app/index.tsx: Expected corresponding JSX closing tag for <View>. (73:6)
+
+  71 |           <Text style={styles.emptyText}>Impossible de récupérer les prix.</Text>
+  72 |         )}
+> 73 |       </ScrollView>
+     |       ^
+  74 |     </ScrollView>
+  75 |   );
+  76 | }
+    at constructor (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:369:19)
+    at TypeScriptParserMixin.raise (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6620:19)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4743:16)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4714:32)
+    at TypeScriptParserMixin.jsxParseElement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4765:17)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4775:19)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:39
+    at TypeScriptParserMixin.tryParse (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6928:20)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12455:12)
+    at TypeScriptParserMixin.parseMaybeAssignAllowIn (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:17)
+    at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12522:17)
+    at TypeScriptParserMixin.parseParenAndDistinguishExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11701:28)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11357:23)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4780:20)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9807:20)
+    at TypeScriptParserMixin.parseExpressionBase (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10805:23)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12450:16)
+    at TypeScriptParserMixin.parseExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:17)
+    at TypeScriptParserMixin.parseReturnStatement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13171:28)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12827:21)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9529:18)
+    at TypeScriptParserMixin.parseStatementLike (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12796:17)
+    at TypeScriptParserMixin.parseStatementListItem (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12776:17)
+    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13345:61)
+    at TypeScriptParserMixin.parseBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13338:10)
+    at TypeScriptParserMixin.parseBlock (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13326:10)
+    at TypeScriptParserMixin.parseFunctionBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12129:24)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12115:10)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9193:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13474:12
+    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12432:14)
+iOS Bundling failed 18ms node_modules/expo-router/entry.js (1 module)
+ ERROR  SyntaxError: /home/samuel/Carburant-/mobile/src/app/index.tsx: Expected corresponding JSX closing tag for <View>. (73:6)
+
+  71 |           <Text style={styles.emptyText}>Impossible de récupérer les prix.</Text>
+  72 |         )}
+> 73 |       </ScrollView>
+     |       ^
+  74 |     </ScrollView>
+  75 |   );
+  76 | }
+    at constructor (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:369:19)
+    at TypeScriptParserMixin.raise (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6620:19)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4743:16)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4714:32)
+    at TypeScriptParserMixin.jsxParseElement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4765:17)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4775:19)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:39
+    at TypeScriptParserMixin.tryParse (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6928:20)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12455:12)
+    at TypeScriptParserMixin.parseMaybeAssignAllowIn (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:17)
+    at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12522:17)
+    at TypeScriptParserMixin.parseParenAndDistinguishExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11701:28)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11357:23)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4780:20)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9807:20)
+    at TypeScriptParserMixin.parseExpressionBase (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10805:23)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12450:16)
+    at TypeScriptParserMixin.parseExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:17)
+    at TypeScriptParserMixin.parseReturnStatement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13171:28)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12827:21)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9529:18)
+    at TypeScriptParserMixin.parseStatementLike (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12796:17)
+    at TypeScriptParserMixin.parseStatementListItem (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12776:17)
+    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13345:61)
+    at TypeScriptParserMixin.parseBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13338:10)
+    at TypeScriptParserMixin.parseBlock (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13326:10)
+    at TypeScriptParserMixin.parseFunctionBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12129:24)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12115:10)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9193:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13474:12
+    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12432:14)
+iOS Bundling failed 23ms node_modules/expo-router/entry.js (1 module)
+ ERROR  SyntaxError: /home/samuel/Carburant-/mobile/src/app/index.tsx: Expected corresponding JSX closing tag for <View>. (73:6)
+
+  71 |           <Text style={styles.emptyText}>Impossible de récupérer les prix.</Text>
+  72 |         )}
+> 73 |       </ScrollView>
+     |       ^
+  74 |     </ScrollView>
+  75 |   );
+  76 | }
+    at constructor (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:369:19)
+    at TypeScriptParserMixin.raise (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6620:19)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4743:16)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4714:32)
+    at TypeScriptParserMixin.jsxParseElement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4765:17)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4775:19)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:39
+    at TypeScriptParserMixin.tryParse (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6928:20)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12455:12)
+    at TypeScriptParserMixin.parseMaybeAssignAllowIn (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:17)
+    at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12522:17)
+    at TypeScriptParserMixin.parseParenAndDistinguishExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11701:28)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11357:23)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4780:20)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9807:20)
+    at TypeScriptParserMixin.parseExpressionBase (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10805:23)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12450:16)
+    at TypeScriptParserMixin.parseExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:17)
+    at TypeScriptParserMixin.parseReturnStatement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13171:28)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12827:21)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9529:18)
+    at TypeScriptParserMixin.parseStatementLike (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12796:17)
+    at TypeScriptParserMixin.parseStatementListItem (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12776:17)
+    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13345:61)
+    at TypeScriptParserMixin.parseBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13338:10)
+    at TypeScriptParserMixin.parseBlock (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13326:10)
+    at TypeScriptParserMixin.parseFunctionBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12129:24)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12115:10)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9193:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13474:12
+    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12432:14)
+iOS Bundling failed 27ms node_modules/expo-router/entry.js (1 module)
+ ERROR  SyntaxError: /home/samuel/Carburant-/mobile/src/app/index.tsx: Expected corresponding JSX closing tag for <View>. (73:6)
+
+  71 |           <Text style={styles.emptyText}>Impossible de récupérer les prix.</Text>
+  72 |         )}
+> 73 |       </ScrollView>
+     |       ^
+  74 |     </ScrollView>
+  75 |   );
+  76 | }
+    at constructor (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:369:19)
+    at TypeScriptParserMixin.raise (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6620:19)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4743:16)
+    at TypeScriptParserMixin.jsxParseElementAt (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4714:32)
+    at TypeScriptParserMixin.jsxParseElement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4765:17)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4775:19)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:39
+    at TypeScriptParserMixin.tryParse (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:6928:20)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9796:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12455:12)
+    at TypeScriptParserMixin.parseMaybeAssignAllowIn (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10821:17)
+    at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12522:17)
+    at TypeScriptParserMixin.parseParenAndDistinguishExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11701:28)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11357:23)
+    at TypeScriptParserMixin.parseExprAtom (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:4780:20)
+    at TypeScriptParserMixin.parseExprSubscripts (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11102:23)
+    at TypeScriptParserMixin.parseUpdate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11087:21)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:11067:23)
+    at TypeScriptParserMixin.parseMaybeUnary (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9858:18)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10920:61)
+    at TypeScriptParserMixin.parseExprOps (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10925:23)
+    at TypeScriptParserMixin.parseMaybeConditional (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10902:23)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10852:21)
+    at TypeScriptParserMixin.parseMaybeAssign (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9807:20)
+    at TypeScriptParserMixin.parseExpressionBase (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10805:23)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:39
+    at TypeScriptParserMixin.allowInAnd (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12450:16)
+    at TypeScriptParserMixin.parseExpression (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:10801:17)
+    at TypeScriptParserMixin.parseReturnStatement (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13171:28)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12827:21)
+    at TypeScriptParserMixin.parseStatementContent (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9529:18)
+    at TypeScriptParserMixin.parseStatementLike (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12796:17)
+    at TypeScriptParserMixin.parseStatementListItem (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12776:17)
+    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13345:61)
+    at TypeScriptParserMixin.parseBlockBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13338:10)
+    at TypeScriptParserMixin.parseBlock (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13326:10)
+    at TypeScriptParserMixin.parseFunctionBody (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12129:24)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12115:10)
+    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:9193:18)
+    at /home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:13474:12
+    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/samuel/Carburant-/mobile/node_modules/@babel/parser/lib/index.js:12432:14)
+iOS Bundled 1058ms node_modules/expo-router/entry.js (1 module)
+ WARN  No native ExponentConstants module found, are you sure the expo-constants's module is linked properly?
+ ERROR  [runtime not ready]: Error: Cannot find native module 'ExpoAsset'
+ ERROR  [runtime not ready]: Error: Cannot find native module 'ExpoAsset'
+ ERROR  [runtime not ready]: Invariant Violation: "main" has not been registered. This can happen if:
+* Metro (the local dev server) is run from the wrong folder. Check if Metro is running, stop it and restart it in the current project.
+* A module failed to load due to an error and `AppRegistry.registerComponent` wasn't called.
+ ERROR  [runtime not ready]: Error: Non-js exception: AppRegistryBinding::stopSurface failed. Global was not installed.
