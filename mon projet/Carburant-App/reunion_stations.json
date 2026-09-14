@@ -1,0 +1,2177 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-09-14T16:34:28Z",
+    "timestamp_areas_base": "2026-09-13T09:23:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 381902759,
+  "lat": -20.8991005,
+  "lon": 55.4754317,
+  "tags": {
+    "addr:city": "Saint-Denis",
+    "addr:housenumber": "93",
+    "addr:postcode": "97490",
+    "addr:street": "Rue Stanislas Gimard",
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "compressed_air": "yes",
+    "name": "Ola Energy",
+    "ref:FR:SIRET": "31086445900303"
+  }
+},
+{
+  "type": "node",
+  "id": 429777022,
+  "lat": -20.9429753,
+  "lon": 55.2973917,
+  "tags": {
+    "amenity": "fuel",
+    "compressed_air": "yes",
+    "name": "Engen",
+    "operator": "Caltex"
+  }
+},
+{
+  "type": "node",
+  "id": 477307220,
+  "lat": -20.9022264,
+  "lon": 55.5004911,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "compressed_air": "yes",
+    "name": "vito",
+    "ref:FR:SIRET": "31083719000720"
+  }
+},
+{
+  "type": "node",
+  "id": 479720333,
+  "lat": -20.8934238,
+  "lon": 55.4566463,
+  "tags": {
+    "addr:street": "Boulevard de La Providence",
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "name": "Total Povidence",
+    "operator": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 493442003,
+  "lat": -21.2040475,
+  "lon": 55.5728063,
+  "tags": {
+    "addr:city": "Le Tampon",
+    "addr:postcode": "97418",
+    "addr:street": "Katia et Maurice Kraft",
+    "amenity": "fuel",
+    "name": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 506305285,
+  "lat": -21.0264863,
+  "lon": 55.5418579,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "OLA",
+    "compressed_air": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 811867030,
+  "lat": -21.3802926,
+  "lon": 55.6093772,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Ola Energy",
+    "name": "Ola Energy"
+  }
+},
+{
+  "type": "node",
+  "id": 1063376215,
+  "lat": -21.2162396,
+  "lon": 55.3076993,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "brand:wikipedia": "en:Tamoil",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "yes",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 1142286268,
+  "lat": -21.0195293,
+  "lon": 55.2652165,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 1279170965,
+  "lat": -21.3789290,
+  "lon": 55.6204249,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 1398569005,
+  "lat": -21.2485832,
+  "lon": 55.4710578,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "brand:wikipedia": "en:Engen Petroleum",
+    "fuel:biodiesel": "no",
+    "fuel:diesel": "yes",
+    "fuel:e85": "yes",
+    "name": "Engen",
+    "operator": "ENGEN",
+    "self_service": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1505986887,
+  "lat": -21.1675926,
+  "lon": 55.2876831,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Elf",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1505986888,
+  "lat": -21.1768969,
+  "lon": 55.2880050,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1505986898,
+  "lat": -21.1702155,
+  "lon": 55.2879728,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "brand:wikipedia": "en:Tamoil",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "yes",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 1824597881,
+  "lat": -20.9429257,
+  "lon": 55.3293468,
+  "tags": {
+    "addr:city": "La Possession",
+    "addr:housenumber": "96",
+    "addr:street": "Rue Leconte de Lisle",
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "name": "Engen",
+    "operator": "ENGEN"
+  }
+},
+{
+  "type": "node",
+  "id": 1916800572,
+  "lat": -21.2586209,
+  "lon": 55.4390744,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station service Total"
+  }
+},
+{
+  "type": "node",
+  "id": 1917517125,
+  "lat": -21.2845928,
+  "lon": 55.4053433,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Shell",
+    "brand:wikidata": "Q154950",
+    "brand:wikipedia": "en:Royal Dutch Shell",
+    "name": "Shell"
+  }
+},
+{
+  "type": "node",
+  "id": 2064597275,
+  "lat": -21.2847554,
+  "lon": 55.5222692,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Service Total",
+    "opening_hours": "Mo-Fr 07:00-18:00; Sa 07:00-12:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2184780606,
+  "lat": -21.2800646,
+  "lon": 55.3658219,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 2378429998,
+  "lat": -20.9961254,
+  "lon": 55.6786701,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "check_date": "2026-01-14",
+    "check_date:compressed_air": "2026-01-14",
+    "compressed_air": "yes",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "name": "Total Bras-Panon",
+    "operator": "TOTAL"
+  }
+},
+{
+  "type": "node",
+  "id": 2378435272,
+  "lat": -20.9841021,
+  "lon": 55.6564123,
+  "tags": {
+    "addr:street": "N2",
+    "amenity": "fuel",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "name": "Engen Paniandy",
+    "operator": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 2459242460,
+  "lat": -21.2308322,
+  "lon": 55.5505141,
+  "tags": {
+    "addr:street": "Rue Jean Defos du Rau",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 3827924257,
+  "lat": -20.9500964,
+  "lon": 55.3191460,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total Access",
+    "brand:wikidata": "Q154037",
+    "compressed_air": "yes",
+    "name": "ZAC 2000",
+    "operator": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 4002014901,
+  "lat": -21.2975182,
+  "lon": 55.4390384,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station service Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 4011271248,
+  "lat": -20.9587909,
+  "lon": 55.3219183,
+  "tags": {
+    "addr:city": "La Possession",
+    "addr:housenumber": "1",
+    "addr:street": "Avenue Mahatma Gandhi",
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "name": "Total",
+    "operator": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 4011274485,
+  "lat": -20.9415789,
+  "lon": 55.3095017,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Service"
+  }
+},
+{
+  "type": "node",
+  "id": 4036260351,
+  "lat": -21.2672130,
+  "lon": 55.5098028,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "name": "Station Total 3 Mares",
+    "operator": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 4036260352,
+  "lat": -21.2652424,
+  "lon": 55.5083039,
+  "tags": {
+    "addr:street": "Rue Hubert Delisle",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 4038104718,
+  "lat": -21.2864456,
+  "lon": 55.4191016,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "brand:wikipedia": "fr:Total (entreprise)",
+    "name": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 4133796594,
+  "lat": -20.9177147,
+  "lon": 55.5145041,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Service de la grande montée"
+  }
+},
+{
+  "type": "node",
+  "id": 4157893764,
+  "lat": -21.2785188,
+  "lon": 55.5248567,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Ola",
+    "brand:wikidata": "Q706793",
+    "brand:wikipedia": "en:Tamoil",
+    "check_date": "2024-03-11",
+    "name": "Ola Energy",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 4160664358,
+  "lat": -21.3118804,
+  "lon": 55.4962879,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station service Tamoil",
+    "operator": "Station Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 4174577638,
+  "lat": -21.0141394,
+  "lon": 55.2655999,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Elf"
+  }
+},
+{
+  "type": "node",
+  "id": 4294610292,
+  "lat": -20.8857071,
+  "lon": 55.4699518,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total Access",
+    "brand:wikidata": "Q154037",
+    "name": "Butor",
+    "ref:FR:SIRET": "43459596300027"
+  }
+},
+{
+  "type": "node",
+  "id": 4296326892,
+  "lat": -21.2797872,
+  "lon": 55.4340058,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 4314193289,
+  "lat": -21.2899181,
+  "lon": 55.4122886,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 4332072990,
+  "lat": -21.2730563,
+  "lon": 55.4487205,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station service Engen",
+    "operator": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 4356890573,
+  "lat": -20.9622217,
+  "lon": 55.3263748,
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "node",
+  "id": 4376797548,
+  "lat": -21.3240323,
+  "lon": 55.4471579,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 4376804626,
+  "lat": -21.3620112,
+  "lon": 55.5312711,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "name": "Tamoil",
+    "opening_hours": "Mo-Sa 06:30-13:00,13:45-19:30; Su 06:30-13:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4376812489,
+  "lat": -21.3665352,
+  "lon": 55.5577668,
+  "tags": {
+    "addr:city": "Petite-Île",
+    "addr:postcode": "97429",
+    "addr:street": "Rue Augustin Mezino",
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "name": "Tamoil",
+    "opening_hours": "Mo-Fr 05:00-20:00; Sa 06:00-20:00; Su 06:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4397402580,
+  "lat": -21.3298412,
+  "lon": 55.4802255,
+  "tags": {
+    "addr:city": "Saint-Pierre",
+    "addr:postcode": "97410",
+    "addr:street": "Rue Augustin Archambaud",
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "name": "Station Tamoil",
+    "operator": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 4397402581,
+  "lat": -21.3294689,
+  "lon": 55.4806252,
+  "tags": {
+    "addr:city": "Saint-Pierre",
+    "addr:postcode": "97410",
+    "addr:street": "Rue Augustin Archambaud",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Station Vito",
+    "operator": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 4524959012,
+  "lat": -21.3141113,
+  "lon": 55.4759354,
+  "tags": {
+    "addr:street": "Route de la Ligne Paradis",
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "compressed_air": "yes",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "yes",
+    "name": "Engen",
+    "operator": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 4588499328,
+  "lat": -20.9172043,
+  "lon": 55.5297781,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen",
+    "compressed_air": "yes",
+    "ref:FR:SIRET": "31355372900283"
+  }
+},
+{
+  "type": "node",
+  "id": 4640196489,
+  "lat": -20.8978859,
+  "lon": 55.4916423,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "TOTAL",
+    "opening_hours": "Mo-Sa 06:00-20:00",
+    "ref:FR:SIRET": "48303187800026"
+  }
+},
+{
+  "type": "node",
+  "id": 4689219990,
+  "lat": -21.0884720,
+  "lon": 55.2556496,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "compressed_air": "yes",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 4696519694,
+  "lat": -21.0892183,
+  "lon": 55.2570303,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "TotalEnergies",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 4753431287,
+  "lat": -21.3598706,
+  "lon": 55.7660278,
+  "tags": {
+    "addr:city": "Saint-Philippe",
+    "addr:postcode": "97442",
+    "addr:street": "Route Nationale 2 Leconte de Lisle",
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "name": "Total",
+    "operator": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 4764500571,
+  "lat": -21.3055001,
+  "lon": 55.4979401,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 4983301514,
+  "lat": -21.2854764,
+  "lon": 55.5174869,
+  "tags": {
+    "addr:street": "Rue Marius-et-Ary-Leblond",
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 4983449684,
+  "lat": -21.2880810,
+  "lon": 55.5148459,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 5155611469,
+  "lat": -21.0830610,
+  "lon": 55.2307548,
+  "tags": {
+    "addr:city": "Saint Gilles Les Bains",
+    "addr:postcode": "97434",
+    "addr:street": "Route de l'Hermitage",
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "brand:wikipedia": "en:Engen Petroleum",
+    "name": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 5260565623,
+  "lat": -20.9259015,
+  "lon": 55.3369165,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 5275852271,
+  "lat": -20.8729776,
+  "lon": 55.4511057,
+  "tags": {
+    "addr:city": "Saint-Denis",
+    "addr:housenumber": "52",
+    "addr:postcode": "97400",
+    "addr:street": "Rue de Nice",
+    "amenity": "fuel",
+    "brand": "Ola Energy",
+    "compressed_air": "yes",
+    "name": "Ola Energy",
+    "ref:FR:SIRET": "51456181000029"
+  }
+},
+{
+  "type": "node",
+  "id": 5336249573,
+  "lat": -20.9059512,
+  "lon": 55.4840060,
+  "tags": {
+    "addr:city": "Sainte-Clotilde",
+    "addr:postcode": "97490",
+    "amenity": "fuel",
+    "name": "Ola Energy",
+    "operator": "Ola Energy"
+  }
+},
+{
+  "type": "node",
+  "id": 6239365385,
+  "lat": -21.2806781,
+  "lon": 55.5015019,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "name": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 6330277414,
+  "lat": -20.8984061,
+  "lon": 55.5675937,
+  "tags": {
+    "alt_name": "Station Totale les Cafés",
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "Total",
+    "ref:FR:SIRET": "44328341100017"
+  }
+},
+{
+  "type": "node",
+  "id": 6776319439,
+  "lat": -20.8884488,
+  "lon": 55.4303556,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Ola",
+    "name": "Ola",
+    "ref:FR:SIRET": "89457962200016"
+  }
+},
+{
+  "type": "node",
+  "id": 7217723827,
+  "lat": -20.8974862,
+  "lon": 55.5680928,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "compressed_air": "yes",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 7218013724,
+  "lat": -20.9513027,
+  "lon": 55.6551666,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 7218390800,
+  "lat": -21.3213503,
+  "lon": 55.4459562,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "name": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 7590111085,
+  "lat": -21.1449979,
+  "lon": 55.3166616,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito Chaloupe Saint Leu"
+  }
+},
+{
+  "type": "node",
+  "id": 8251730790,
+  "lat": -21.3358542,
+  "lon": 55.4688178,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total Access",
+    "brand:wikidata": "Q154037",
+    "brand:wikipedia": "fr:Total (entreprise)",
+    "name": "Total Access"
+  }
+},
+{
+  "type": "node",
+  "id": 8498257624,
+  "lat": -20.9749436,
+  "lon": 55.6459109,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 8817568251,
+  "lat": -20.9616966,
+  "lon": 55.6530156,
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "node",
+  "id": 8932389517,
+  "lat": -21.2830778,
+  "lon": 55.4002111,
+  "tags": {
+    "addr:street": "Avenue du Docteur Raymond Vergès",
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "Total Energies",
+    "opening_hours": "Mo-Su 05:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 9231750312,
+  "lat": -20.9639549,
+  "lon": 55.3272704,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "name": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 9462794121,
+  "lat": -20.9016667,
+  "lon": 55.4963503,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "brand:wikipedia": "fr:Total (entreprise)",
+    "compressed_air": "yes",
+    "name": "Total",
+    "ref:FR:SIRET": "51047040400037"
+  }
+},
+{
+  "type": "node",
+  "id": 9990503917,
+  "lat": -21.0110675,
+  "lon": 55.2734589,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Marhaba"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480451,
+  "lat": -21.0307863,
+  "lon": 55.7100468,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "compressed_air": "yes",
+    "fuel:biodiesel": "yes",
+    "fuel:octane_95": "yes",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480452,
+  "lat": -21.0321851,
+  "lon": 55.7116183,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480453,
+  "lat": -21.0355799,
+  "lon": 55.7053533,
+  "tags": {
+    "amenity": "fuel",
+    "compressed_air": "yes",
+    "fuel:GTL_diesel": "no",
+    "fuel:HGV_diesel": "no",
+    "fuel:biodiesel": "no",
+    "fuel:cng": "no",
+    "fuel:diesel": "yes",
+    "fuel:e10": "yes",
+    "fuel:e85": "yes",
+    "fuel:electricity": "no",
+    "fuel:lpg": "no",
+    "fuel:octane_95": "no",
+    "fuel:octane_98": "no",
+    "name": "TEDMS"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480454,
+  "lat": -21.0380927,
+  "lon": 55.7171161,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "name": "TOTAL"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480455,
+  "lat": -21.0429323,
+  "lon": 55.7160406,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Elf",
+    "name": "Elf"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480456,
+  "lat": -21.0525455,
+  "lon": 55.7151769,
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480457,
+  "lat": -21.1286901,
+  "lon": 55.7948888,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito",
+    "operator": "Elf"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480459,
+  "lat": -21.1447958,
+  "lon": 55.6192450,
+  "tags": {
+    "addr:city": "La Plaine des Palmistes",
+    "addr:housenumber": "491",
+    "addr:postcode": "97431",
+    "addr:street": "Rue de la République",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "ViTO Plaine des Palmistes"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480460,
+  "lat": -21.1374311,
+  "lon": 55.4741757,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "name": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480461,
+  "lat": -20.9867281,
+  "lon": 55.2956043,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Shell",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "operator": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480462,
+  "lat": -21.0003611,
+  "lon": 55.2817577,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Shell",
+    "brand:wikidata": "Q110716465",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "name": "Shell",
+    "operator": "Shell"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480463,
+  "lat": -21.0119190,
+  "lon": 55.2720673,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "name": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480464,
+  "lat": -21.0402944,
+  "lon": 55.2238774,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "name": "TotalEnergies",
+    "operator": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480465,
+  "lat": -21.0485285,
+  "lon": 55.2222151,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "name": "ViTO",
+    "operator": "ViTO"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480466,
+  "lat": -21.0607093,
+  "lon": 55.2234710,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "name": "ViTO",
+    "opening_hours": "Mo-Sa 06:00-00:00; Su 07:00-00:00",
+    "operator": "ViTO",
+    "self_service": "no",
+    "website": "https://srpp.re/nos-stations/votre-reseau-vito.html"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480467,
+  "lat": -21.0593001,
+  "lon": 55.2249375,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "compressed_air": "yes",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480468,
+  "lat": -21.2177557,
+  "lon": 55.2984971,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480469,
+  "lat": -21.2442519,
+  "lon": 55.3336686,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "name": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480470,
+  "lat": -21.2660021,
+  "lon": 55.3679750,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480471,
+  "lat": -21.2825477,
+  "lon": 55.3997384,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480472,
+  "lat": -21.2937841,
+  "lon": 55.4031019,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station service Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480473,
+  "lat": -21.2890807,
+  "lon": 55.4115629,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "brand:wikipedia": "en:Tamoil",
+    "name": "Tamoil"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480474,
+  "lat": -21.3342151,
+  "lon": 55.4609491,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480475,
+  "lat": -21.3312807,
+  "lon": 55.4775573,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Station Vito",
+    "operator": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480476,
+  "lat": -21.3448011,
+  "lon": 55.4851554,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Oilibya",
+    "brand:wikidata": "Q7081491",
+    "brand:wikipedia": "en:Oilibya",
+    "name": "OLA",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480477,
+  "lat": -21.3452489,
+  "lon": 55.4988903,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Station Service Vito",
+    "operator": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10213480478,
+  "lat": -21.3797565,
+  "lon": 55.6284437,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "name": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303949,
+  "lat": -21.0427590,
+  "lon": 55.2513385,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303950,
+  "lat": -21.2804902,
+  "lon": 55.5133843,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303951,
+  "lat": -21.3752507,
+  "lon": 55.6654065,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303952,
+  "lat": -20.9029527,
+  "lon": 55.6002154,
+  "tags": {
+    "addr:city": "Sainte-Suzanne",
+    "addr:housenumber": "3",
+    "addr:postcode": "97441",
+    "addr:street": "Avenue Pierre Mendès-France",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito",
+    "ref:FR:SIRET": "31083719000134"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303953,
+  "lat": -20.9090483,
+  "lon": 55.6097011,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "Total Energies Ste-Suzanne",
+    "opening_hours": "Mo-Fr 05:30-20:00; Sa 06:00-20:00; Su 07:00-19:00",
+    "phone": "+262 262 52 63 23",
+    "ref:FR:SIRET": "51875344700011"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303954,
+  "lat": -20.9291558,
+  "lon": 55.6359937,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito",
+    "ref:FR:SIRET": "31083719000597"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303955,
+  "lat": -20.9323562,
+  "lon": 55.6425598,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "brand:wikipedia": "fr:TotalEnergies",
+    "name": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303956,
+  "lat": -20.9527151,
+  "lon": 55.6487943,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Ola Energy"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303957,
+  "lat": -20.9558402,
+  "lon": 55.6496626,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "brand:wikipedia": "fr:TotalEnergies",
+    "name": "Total"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303958,
+  "lat": -20.9633319,
+  "lon": 55.6491637,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "brand:wikipedia": "en:Engen Petroleum",
+    "name": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 10214303959,
+  "lat": -21.0812047,
+  "lon": 55.7463355,
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "node",
+  "id": 10861970705,
+  "lat": -20.9795181,
+  "lon": 55.3177491,
+  "tags": {
+    "amenity": "fuel",
+    "operator": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 11401089844,
+  "lat": -21.0526242,
+  "lon": 55.7145261,
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "node",
+  "id": 11621962507,
+  "lat": -21.1060049,
+  "lon": 55.2950699,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "node",
+  "id": 12669587098,
+  "lat": -21.3145091,
+  "lon": 55.4352252,
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "node",
+  "id": 12854617143,
+  "lat": -20.9149628,
+  "lon": 55.6173098,
+  "tags": {
+    "addr:city": "Sainte-Suzanne",
+    "addr:housenumber": "4f",
+    "addr:postcode": "97441",
+    "addr:street": "Rue des Pêcheurs",
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "TotalEnergies La Marine",
+    "ref:FR:SIRET": "91824499700022"
+  }
+},
+{
+  "type": "node",
+  "id": 12862730750,
+  "lat": -20.9147028,
+  "lon": 55.4949690,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "compressed_air": "yes",
+    "name": "Vito",
+    "opening_hours": "Mo-Sa 05:45-19:30; Su,PH 06:00-12:30",
+    "self_service": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12909217169,
+  "lat": -20.9383594,
+  "lon": 55.6409671,
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "node",
+  "id": 13049389717,
+  "lat": -20.8815291,
+  "lon": 55.4506711,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Ola Energy",
+    "ref:FR:SIRET": "83777412400015"
+  }
+},
+{
+  "type": "node",
+  "id": 13278211630,
+  "lat": -20.8938766,
+  "lon": 55.4924983,
+  "tags": {
+    "amenity": "fuel",
+    "compressed_air": "yes",
+    "name": "Engen",
+    "ref:FR:SIRET": "50790997600023"
+  }
+},
+{
+  "type": "node",
+  "id": 13633322318,
+  "lat": -20.8909748,
+  "lon": 55.4216291,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "brand:wikipedia": "en:Engen Petroleum",
+    "name": "Engen",
+    "ref:FR:SIRET": "40864022500020",
+    "source": "Engen"
+  }
+},
+{
+  "type": "node",
+  "id": 13652351933,
+  "lat": -20.8902037,
+  "lon": 55.4778979,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Ola Energy",
+    "name": "Ola Energy Ste-Clotilde",
+    "ref:FR:SIRET": "90263309800014"
+  }
+},
+{
+  "type": "node",
+  "id": 13694525594,
+  "lat": -20.9035343,
+  "lon": 55.4917257,
+  "tags": {
+    "addr:street": "Avenue Marcel Hoarau",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "compressed_air": "yes",
+    "name": "Vito",
+    "operator": "Vito",
+    "ref:FR:SIRET": "81089646400031"
+  }
+},
+{
+  "type": "node",
+  "id": 13694525595,
+  "lat": -20.8928753,
+  "lon": 55.4641033,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "TotalEnergies",
+    "ref:FR:SIRET": "93774070200017"
+  }
+},
+{
+  "type": "node",
+  "id": 13694554216,
+  "lat": -20.9018913,
+  "lon": 55.4777878,
+  "tags": {
+    "addr:city": "Saint-Denis",
+    "addr:housenumber": "79",
+    "addr:postcode": "97400",
+    "addr:street": "Rue de la Clinique",
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "compressed_air": "yes",
+    "name": "Total",
+    "operator": "Total",
+    "ref:FR:SIRET": "44467306500017",
+    "wall": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13694554219,
+  "lat": -20.9030480,
+  "lon": 55.5034944,
+  "tags": {
+    "addr:street": "Route de la Rivière des Pluies",
+    "amenity": "fuel",
+    "compressed_air": "yes",
+    "name": "Ola Energy",
+    "ref:FR:SIRET": "98887540700021",
+    "wall": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13785492337,
+  "lat": -21.3308467,
+  "lon": 55.4719137,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "TotalEnergies"
+  }
+},
+{
+  "type": "node",
+  "id": 13909912673,
+  "lat": -20.9259475,
+  "lon": 55.3369167,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "OLA",
+    "name": "OLA"
+  }
+},
+{
+  "type": "node",
+  "id": 13984000017,
+  "lat": -20.8856884,
+  "lon": 55.4568989,
+  "tags": {
+    "addr:street": "Rue du Général de Gaulle",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito",
+    "wall": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14000036156,
+  "lat": -20.9004228,
+  "lon": 55.5320924,
+  "tags": {
+    "addr:city": "Sainte-Marie",
+    "addr:housenumber": "8",
+    "addr:postcode": "97438",
+    "addr:street": "Impasse du Grand Prado",
+    "amenity": "fuel",
+    "email": "precotech974@gmail.com",
+    "name": "Precotech",
+    "phone": "+262 262 53 12 13",
+    "ref:FR:SIRET": "42028771600013",
+    "website": "https://www.precotech-reunion.fr/"
+  }
+},
+{
+  "type": "node",
+  "id": 14096114282,
+  "lat": -20.8970301,
+  "lon": 55.5504042,
+  "tags": {
+    "addr:city": "Sainte Marie",
+    "addr:housenumber": "36",
+    "addr:postcode": "97438",
+    "addr:street": "Rue de la République",
+    "amenity": "fuel",
+    "name": "Station-service Maoil"
+  }
+},
+{
+  "type": "node",
+  "id": 14125721153,
+  "lat": -20.8899013,
+  "lon": 55.4516110,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "way",
+  "id": 65397132,
+  "center": {
+    "lat": -20.9466017,
+    "lon": 55.2986121
+  },
+  "tags": {
+    "addr:street": "Avenue Rico Carpaye",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "yes",
+    "name": "Vito",
+    "operator": "Shell",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 65397171,
+  "center": {
+    "lat": -20.9458861,
+    "lon": 55.2983109
+  },
+  "tags": {
+    "addr:street": "Avenue Rico Carpaye",
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "building": "yes",
+    "name": "OLA Energy",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 67683339,
+  "center": {
+    "lat": -21.3003951,
+    "lon": 55.4231986
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "retail",
+    "name": "Vito",
+    "shop": "convenience",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+},
+{
+  "type": "way",
+  "id": 75851035,
+  "center": {
+    "lat": -20.9605730,
+    "lon": 55.6579519
+  },
+  "tags": {
+    "amenity": "fuel",
+    "building": "roof",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 77768662,
+  "center": {
+    "lat": -20.9783842,
+    "lon": 55.3286433
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total Access",
+    "brand:wikidata": "Q154037",
+    "building": "yes",
+    "fuel:diesel": "yes",
+    "fuel:octane_98": "yes",
+    "name": "Station des Flamboyants"
+  }
+},
+{
+  "type": "way",
+  "id": 130591896,
+  "center": {
+    "lat": -21.2832159,
+    "lon": 55.5184067
+  },
+  "tags": {
+    "addr:city": "Le Tampon",
+    "addr:housenumber": "47",
+    "addr:postcode": "97430",
+    "addr:street": "Rue Vallon Hoarau",
+    "amenity": "fuel",
+    "building": "yes",
+    "compressed_air": "yes",
+    "name": "Ngen Balbolia"
+  }
+},
+{
+  "type": "way",
+  "id": 131435565,
+  "center": {
+    "lat": -21.3309067,
+    "lon": 55.4719386
+  },
+  "tags": {
+    "addr:city": "Saint-Pierre",
+    "addr:housenumber": "119",
+    "addr:postcode": "97410",
+    "addr:street": "Rue Luc Lorion",
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "fuel:HGV_diesel": "yes",
+    "fuel:diesel": "yes",
+    "fuel:octane_98": "yes",
+    "landuse": "commercial",
+    "name": "TotalEnergies",
+    "operator": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 146876015,
+  "center": {
+    "lat": -21.0476077,
+    "lon": 55.2672456
+  },
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "way",
+  "id": 146929475,
+  "center": {
+    "lat": -20.8882804,
+    "lon": 55.4582415
+  },
+  "tags": {
+    "addr:street": "Rue Bois de Nèfles`",
+    "amenity": "fuel",
+    "brand": "Engen",
+    "brand:wikidata": "Q3054251",
+    "building": "yes",
+    "name": "Engen",
+    "operator": "Caltex",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 146937076,
+  "center": {
+    "lat": -20.8903282,
+    "lon": 55.4613123
+  },
+  "tags": {
+    "addr:street": "Boulevard Doret",
+    "amenity": "fuel",
+    "building": "roof",
+    "compressed_air": "yes",
+    "name": "Ola energy",
+    "operator": "Tamoil",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 146953257,
+  "center": {
+    "lat": -20.8913551,
+    "lon": 55.4609790
+  },
+  "tags": {
+    "addr:street": "Boulevard Doret",
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "building": "roof",
+    "name": "Total",
+    "operator": "Total",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 147349651,
+  "center": {
+    "lat": -20.8927751,
+    "lon": 55.4886057
+  },
+  "tags": {
+    "addr:postcode": "97490",
+    "addr:street": "Rue Roger Payet",
+    "amenity": "fuel",
+    "building": "roof",
+    "compressed_air": "yes",
+    "layer": "1",
+    "name": "ENGEN",
+    "ref:FR:SIRET": "50011794000014"
+  }
+},
+{
+  "type": "way",
+  "id": 147353046,
+  "center": {
+    "lat": -20.8856106,
+    "lon": 55.4745090
+  },
+  "tags": {
+    "addr:street": "Rue Léopold Rambaud",
+    "amenity": "fuel",
+    "brand": "Tamoil",
+    "brand:wikidata": "Q706793",
+    "brand:wikipedia": "en:Tamoil",
+    "building": "roof",
+    "layer": "1",
+    "name": "Ola energy",
+    "ref:FR:SIRET": "53156908500024",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 147355492,
+  "center": {
+    "lat": -20.8966511,
+    "lon": 55.4739783
+  },
+  "tags": {
+    "addr:street": "Boulevard Jean Jaurès",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "roof",
+    "compressed_air": "yes",
+    "name": "Vito",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 147655096,
+  "center": {
+    "lat": -20.9090117,
+    "lon": 55.5085600
+  },
+  "tags": {
+    "addr:street": "Rue Roger Payet",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "yes",
+    "name": "Vito"
+  }
+},
+{
+  "type": "way",
+  "id": 147661039,
+  "center": {
+    "lat": -20.8997156,
+    "lon": 55.5192116
+  },
+  "tags": {
+    "addr:street": "Rue Michel Ange",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "roof",
+    "compressed_air": "yes",
+    "name": "Vito",
+    "ref:FR:SIRET": "31083719000472",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 147807188,
+  "center": {
+    "lat": -21.2558288,
+    "lon": 55.5224048
+  },
+  "tags": {
+    "addr:street": "Rue Georges Pompidou",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "roof",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "yes",
+    "name": "Vito",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 147828570,
+  "center": {
+    "lat": -21.2578188,
+    "lon": 55.5023145
+  },
+  "tags": {
+    "amenity": "fuel",
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+},
+{
+  "type": "way",
+  "id": 147899043,
+  "center": {
+    "lat": -20.9369017,
+    "lon": 55.3307830
+  },
+  "tags": {
+    "amenity": "fuel",
+    "building": "roof",
+    "operator": "Shell",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 168797921,
+  "center": {
+    "lat": -21.0402899,
+    "lon": 55.3038246
+  },
+  "tags": {
+    "addr:postcode": "97423",
+    "addr:street": "Louise et Jouan",
+    "amenity": "fuel",
+    "building": "yes",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "name": "Engen Lebon",
+    "opening_hours": "Mo-Sa 07:30-18:00",
+    "shop": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 379496591,
+  "center": {
+    "lat": -20.9415710,
+    "lon": 55.3095130
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "yes",
+    "name": "Vito",
+    "operator": "Vito",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 437907497,
+  "center": {
+    "lat": -20.9620981,
+    "lon": 55.3262051
+  },
+  "tags": {
+    "addr:city": "La Possession",
+    "addr:postcode": "97419",
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "changing_table": "yes",
+    "compressed_air": "yes",
+    "name": "Moulin Joli",
+    "opening_hours": "Mo-Su 05:00-20:30",
+    "operator": "Total",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "self_service": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 508262948,
+  "center": {
+    "lat": -20.8835849,
+    "lon": 55.4476038
+  },
+  "tags": {
+    "addr:street": "Boulevard Lacaussade",
+    "amenity": "fuel",
+    "brand": "Total",
+    "brand:wikidata": "Q154037",
+    "building": "roof",
+    "compressed_air": "yes",
+    "name": "Total",
+    "opening_hours": "Mo-Sa 06:00-20:00; Su 07:00-19:00; PH 07:00-14:00"
+  }
+},
+{
+  "type": "way",
+  "id": 508268185,
+  "center": {
+    "lat": -20.8860928,
+    "lon": 55.4760863
+  },
+  "tags": {
+    "addr:street": "Rue Léopold Rambaud",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "roof",
+    "hgv:lanes": "yes",
+    "name": "Vito",
+    "ref:FR:SIRET": "41988903500012"
+  }
+},
+{
+  "type": "way",
+  "id": 508788877,
+  "center": {
+    "lat": -21.2716015,
+    "lon": 55.5246171
+  },
+  "tags": {
+    "addr:street": "Rue Marius et Ary Leblond",
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "building": "roof",
+    "name": "Vito"
+  }
+},
+{
+  "type": "way",
+  "id": 739186119,
+  "center": {
+    "lat": -20.9334391,
+    "lon": 55.3071386
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Total Energies",
+    "operator": "VITO"
+  }
+},
+{
+  "type": "way",
+  "id": 1231633706,
+  "center": {
+    "lat": -21.3545133,
+    "lon": 55.5649366
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+},
+{
+  "type": "way",
+  "id": 1234008379,
+  "center": {
+    "lat": -21.3726562,
+    "lon": 55.6033207
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "TotalEnergies",
+    "brand:wikidata": "Q154037",
+    "name": "TotalEnergies"
+  }
+},
+{
+  "type": "way",
+  "id": 1234276356,
+  "center": {
+    "lat": -21.3595465,
+    "lon": 55.5946894
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Vito",
+    "brand:wikidata": "Q62536473",
+    "name": "Vito"
+  }
+}
+
+  ]
+}

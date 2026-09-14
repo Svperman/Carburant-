@@ -149,6 +149,7 @@ class Database {
         INSERT INTO stations (
           station_id,
           name,
+          brand,
           address,
           postal_code,
           city,
@@ -159,13 +160,17 @@ class Database {
           sp98,
           e10,
           gpl,
+          opening_hours,
+          source,
+          source_id,
           last_update,
           updated_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
 
         ON CONFLICT(station_id) DO UPDATE SET
           name = excluded.name,
+          brand = excluded.brand,
           address = excluded.address,
           postal_code = excluded.postal_code,
           city = excluded.city,
@@ -176,6 +181,9 @@ class Database {
           sp98 = excluded.sp98,
           e10 = excluded.e10,
           gpl = excluded.gpl,
+          opening_hours = excluded.opening_hours,
+          source = excluded.source,
+          source_id = excluded.source_id,
           last_update = excluded.last_update,
           updated_at = CURRENT_TIMESTAMP
       `;
@@ -185,6 +193,7 @@ class Database {
         [
           station.stationId,
           station.name,
+          station.brand,
           station.address,
           station.postalCode,
           station.city,
@@ -195,18 +204,23 @@ class Database {
           station.fuels?.SP98 ?? null,
           station.fuels?.E10 ?? null,
           station.fuels?.GPL ?? null,
+          station.openingHours,
+          station.source,
+          station.sourceId,
           station.lastUpdate
         ],
         function(err) {
           if (err) {
+            console.error("Erreur upsertStation :", err);
             reject(err);
           } else {
-            resolve(this.changes);
+            resolve(this);
           }
         }
       );
     });
   }
+
 
   getStations() {
     return new Promise((resolve, reject) => {

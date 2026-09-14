@@ -1,0 +1,56 @@
+const express = require('express');
+
+module.exports = function stationsRouter(db) {
+  const router = express.Router();
+
+  // GET /api/stations
+  // Retourne toutes les stations
+  router.get('/', async (req, res) => {
+    try {
+      const stations = await db.getStations();
+      res.json(stations);
+    } catch (error) {
+      console.error('Erreur récupération stations:', error);
+      res.status(500).json({
+        error: 'Erreur lors de la récupération des stations'
+      });
+    }
+  });
+
+  // GET /api/stations/count
+  // Retourne le nombre de stations
+  router.get('/count', async (req, res) => {
+    try {
+      const count = await db.getStationCount();
+      res.json({ count });
+    } catch (error) {
+      console.error('Erreur comptage stations:', error);
+      res.status(500).json({
+        error: 'Erreur lors du comptage des stations'
+      });
+    }
+  });
+
+  // GET /api/stations/:stationId
+  // Retourne une station précise
+  router.get('/:stationId', async (req, res) => {
+    try {
+      const station = await db.getStation(req.params.stationId);
+
+      if (!station) {
+        return res.status(404).json({
+          error: 'Station introuvable'
+        });
+      }
+
+      res.json(station);
+    } catch (error) {
+      console.error('Erreur récupération station:', error);
+      res.status(500).json({
+        error: 'Erreur lors de la récupération de la station'
+      });
+    }
+  });
+
+  return router;
+};

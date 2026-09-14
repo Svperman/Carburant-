@@ -5,6 +5,7 @@ const path = require('path');
 const fs = require('fs');
 const Database = require('./db/database');
 const fuelRouter = require('./routes/fuel');
+const stationsRouter = require('./routes/stations');
 const scheduleFuelUpdate = require('./scheduler/fuelScheduler');
 
 const app = express();
@@ -21,6 +22,7 @@ db.init();
 
 // Routes API
 app.use('/api/fuel', fuelRouter(db));
+app.use('/api/stations', stationsRouter(db));
 
 // Health check
 app.get('/api/health', (req, res) => {
