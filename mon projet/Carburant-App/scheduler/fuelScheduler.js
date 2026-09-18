@@ -2,6 +2,8 @@ const cron = require('node-cron');
 const { getFuelPrices, getVariation } = require('../utils/fuelScraper');
 const mailer = require('../utils/mailer');
 const smsNotifier = require('../utils/smsNotifier');
+const pushNotifier = require('../utils/pushNotifier');
+
 
 /**
  * Exécute la mise à jour des prix en base si de nouvelles données sont disponibles.
@@ -54,8 +56,15 @@ async function runSynchronization(db) {
     console.log(`✅ Nouveaux prix enregistrés avec succès (ID: ${id}) pour la période du ${prices._dateVigueur}`);
 
     // Notifications email et SMS
-    mailer.sendNewPriceNotification(priceData).catch(err => console.error('Notification email échouée (scheduler):', err.message));
-    smsNotifier.sendPriceSms(priceData).catch(err => console.error('Notification SMS échouée (scheduler):', err.message));
+       mailer.sendNewPriceNotification(priceData)
+      .catch(err => console.error('Notification email échouée (scheduler):', err.message));
+
+    smsNotifier.sendPriceSms(priceData)
+      .catch(err => console.error('Notification SMS échouée (scheduler):', err.message));
+
+    pushNotifier.sendPricePushNotification(db, priceData)
+      .catch(err => console.error('Notification push échouée (scheduler):', err.message));
+
   } catch (error) {
     console.error('❌ ERREUR mise à jour planifiée:', error.message);
   }

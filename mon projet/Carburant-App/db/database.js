@@ -71,6 +71,26 @@ class Database {
         console.log('✅ Table "stations" prête');
       }
     });
+        this.db.run(`
+      CREATE TABLE IF NOT EXISTS station_prices (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        station_id TEXT UNIQUE NOT NULL,
+        government_station_id TEXT,
+        gazole REAL,
+        sp95 REAL,
+        sp98 REAL,
+        e10 REAL,
+        gpl REAL,
+        updated_at TEXT,
+        source TEXT DEFAULT 'Prix carburants gouvernement'
+      )
+    `, (err) => {
+      if (err) {
+        console.error('❌ Erreur table station_prices:', err);
+      } else {
+        console.log('✅ Table "station_prices" prête');
+      }
+    });
   }
 
   addPrice(priceData) {

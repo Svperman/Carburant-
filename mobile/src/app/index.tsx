@@ -1,24 +1,34 @@
-import React, { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Location from 'expo-location';
+import * as Notifications from 'expo-notifications';
+
+import { useEffect, useState } from 'react';
 import {
+  Linking,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
-  ScrollView,
-  Linking,
 } from 'react-native';
-import {
-  SafeAreaView,
-} from 'react-native-safe-area-context';
 import MapView, {
   Callout,
   Marker,
 } from 'react-native-maps';
-import * as Location from 'expo-location';
+import {
+  SafeAreaView,
+} from 'react-native-safe-area-context';
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
 
-const API_URL = 'http://10.188.43.103:5000';
+const API_URL = 'http://192.168.1.26:5000';
 
 type FuelFilter =
   | 'Tous'
@@ -29,6 +39,81 @@ type FuelFilter =
   | 'GPL';
 
 export default function HomeScreen() {
+  useEffect(() => {
+  async function setupNotifications() {
+    const { status } = await Notifications.requestPermissionsAsync();
+
+    if (status !== 'granted') {
+      console.log('Permission de notification refusée');
+      return;
+    }
+
+    const token = await Notifications.getExpoPushTokenAsync();
+
+    console.log('Expo Push Token :', token.data);
+
+    const response = await fetch(`${API_URL}/api/notifications/register`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    token: token.data,
+  }),
+});
+
+const result = await response.json();
+
+console.log('Enregistrement du token :', result);
+  }
+
+  setupNotifications();
+}, []);
+const testNotification = async () => {
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: 'Carburant Réunion',
+      body: 'Test de notification réussi.',
+    },
+    trigger: null,
+  });
+};
+const checkFuelPriceChanges = async (newPrices: any) => {
+  try {
+    const savedPrices = await AsyncStorage.getItem('lastFuelPrices');
+
+    if (savedPrices) {
+  const oldPrices = JSON.parse(savedPrices);
+
+  console.log('Anciens prix :', oldPrices);
+  console.log('Nouveaux prix :', newPrices);
+
+  if (
+    oldPrices.gazole !== newPrices.gazole ||
+    oldPrices.supercarburant !== newPrices.supercarburant ||
+    oldPrices.butane !== newPrices.butane
+  ) {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: 'Prix du carburant mis à jour',
+        body: `Gazole : ${newPrices.gazole} €/L • Super : ${newPrices.supercarburant} €/L • Butane : ${newPrices.butane} €`,
+      },
+      trigger: null,
+    });
+  }
+}
+
+    await AsyncStorage.setItem(
+      'lastFuelPrices',
+      JSON.stringify(newPrices)
+    );
+  } catch (error) {
+    console.error(
+      'Erreur lors de la sauvegarde des prix :',
+      error
+    );
+  }
+};
   const [fuel, setFuel] = useState<any>(null);
   const [stations, setStations] = useState<any[]>([]);
 
@@ -107,21 +192,24 @@ const calculateFuel = () => {
   }, [favorites]);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/fuel/latest`)
-      .then(response => response.json())
-      .then(result => {
-        setFuel(result.data);
-        setLoading(false);
-      })
-      .catch(error => {
-        console.error(
-          'Erreur API carburant:',
-          error
-        );
-        setError(String(error));
-        setLoading(false);
-      });
-  }, []);
+  fetch(`${API_URL}/api/fuel/latest`)
+    .then(response => response.json())
+    .then(async result => {
+      setFuel(result);
+
+      await checkFuelPriceChanges(result.prices);
+
+      setLoading(false);
+    })
+    .catch(error => {
+      console.error(
+        'Erreur API carburant:',
+        error
+      );
+      setError(String(error));
+      setLoading(false);
+    });
+}, []);
 
   useEffect(() => {
     fetch(`${API_URL}/api/stations`)
@@ -385,6 +473,14 @@ const calculateFuel = () => {
           Trouvez une station-service
           rapidement autour de vous.
         </Text>
+        <TouchableOpacity
+          style={styles.locationButton}
+          onPress={testNotification}
+        >
+          <Text style={styles.locationTitle}>
+            Tester la notification
+          </Text>
+        </TouchableOpacity>
 
         <View style={styles.searchContainer}>
           <Text style={styles.searchIcon}>
@@ -480,7 +576,7 @@ const calculateFuel = () => {
               </Text>
 
               <Text style={styles.priceValue}>
-                {fuel.gazole}
+                {fuel.prices.gazole.toFixed(2)}
                 <Text style={styles.priceUnit}>
                   {' '}€/L
                 </Text>
@@ -497,7 +593,7 @@ const calculateFuel = () => {
               </Text>
 
               <Text style={styles.priceValue}>
-                {fuel.sp95}
+                {fuel.prices.supercarburant.toFixed(2)}
                 <Text style={styles.priceUnit}>
                   {' '}€/L
                 </Text>
@@ -514,7 +610,7 @@ const calculateFuel = () => {
               </Text>
 
               <Text style={styles.priceValue}>
-                {fuel.butane}
+                {fuel.prices.butane.toFixed(2)}
                 <Text style={styles.priceUnit}>
                   {' '}€
                 </Text>

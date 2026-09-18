@@ -13,7 +13,8 @@ module.exports = function fuelRouter(db) {
         source: 'Préfecture de La Réunion',
         prices: {
           supercarburant: 1.83,
-          gazole: 1.68
+          gazole: 1.69,
+	  butane: 20.60
         }
       });
     } catch (error) {
