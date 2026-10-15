@@ -142,7 +142,7 @@ class Database {
   getPrices() {
     return new Promise((resolve, reject) => {
       this.db.all(
-        `SELECT * FROM prices ORDER BY date DESC LIMIT 100`,
+        `SELECT * FROM prices ORDER BY date DESC, id DESC LIMIT 100`,
         (err, rows) => {
           if (err) reject(err);
           else resolve(rows || []);
@@ -154,7 +154,11 @@ class Database {
   getLatestPrice() {
     return new Promise((resolve, reject) => {
       this.db.get(
-        `SELECT * FROM prices ORDER BY date DESC LIMIT 1`,
+        // On ignore les lignes d'erreur (prix vides) pour toujours renvoyer
+        // le dernier relevé valide.
+        `SELECT * FROM prices
+         WHERE gazole IS NOT NULL AND sp95 IS NOT NULL
+         ORDER BY date DESC, id DESC LIMIT 1`,
         (err, row) => {
           if (err) reject(err);
           else resolve(row || null);

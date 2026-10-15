@@ -28,7 +28,8 @@ Notifications.setNotificationHandler({
   }),
 });
 
-const API_URL = 'http://192.168.1.26:5000';
+import { API_URL } from '@/constants/api';
+import { registerForPushNotifications } from '@/lib/push-notifications';
 
 type FuelFilter =
   | 'Tous'
@@ -38,82 +39,78 @@ type FuelFilter =
   | 'E10'
   | 'GPL';
 
+// Affiche un prix avec 2 décimales et une virgule ("1,69"), ou "—" si absent
+function formatPrice(value: unknown): string {
+  const n = typeof value === 'number' ? value : Number(value);
+  if (value === null || value === undefined || Number.isNaN(n)) {
+    return '—';
+  }
+  return n.toFixed(2).replace('.', ',');
+}
+
+const MONTHS = [
+  'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+];
+
+// "01/10/2026" ou "2026-10-01" → "octobre 2026"
+function formatPeriod(fuel: any): string {
+  const raw: string = fuel?.date_validity || fuel?.date || '';
+  let match = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (match) return `${MONTHS[Number(match[2]) - 1]} ${match[3]}`;
+  match = raw.match(/^(\d{4})-(\d{2})/);
+  if (match) return `${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
+  return '';
+}
+
 export default function HomeScreen() {
   useEffect(() => {
-  async function setupNotifications() {
-    const { status } = await Notifications.requestPermissionsAsync();
+    registerForPushNotifications();
+  }, []);
 
-    if (status !== 'granted') {
-      console.log('Permission de notification refusée');
-      return;
-    }
-
-    const token = await Notifications.getExpoPushTokenAsync();
-
-    console.log('Expo Push Token :', token.data);
-
-    const response = await fetch(`${API_URL}/api/notifications/register`, {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    token: token.data,
-  }),
-});
-
-const result = await response.json();
-
-console.log('Enregistrement du token :', result);
-  }
-
-  setupNotifications();
-}, []);
-const testNotification = async () => {
-  await Notifications.scheduleNotificationAsync({
-    content: {
-      title: 'Carburant Réunion',
-      body: 'Test de notification réussi.',
-    },
-    trigger: null,
-  });
-};
-const checkFuelPriceChanges = async (newPrices: any) => {
-  try {
-    const savedPrices = await AsyncStorage.getItem('lastFuelPrices');
-
-    if (savedPrices) {
-  const oldPrices = JSON.parse(savedPrices);
-
-  console.log('Anciens prix :', oldPrices);
-  console.log('Nouveaux prix :', newPrices);
-
-  if (
-    oldPrices.gazole !== newPrices.gazole ||
-    oldPrices.supercarburant !== newPrices.supercarburant ||
-    oldPrices.butane !== newPrices.butane
-  ) {
+  const testNotification = async () => {
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: 'Prix du carburant mis à jour',
-        body: `Gazole : ${newPrices.gazole} €/L • Super : ${newPrices.supercarburant} €/L • Butane : ${newPrices.butane} €`,
+        title: 'Carburant Réunion',
+        body: 'Test de notification réussi.',
       },
       trigger: null,
     });
-  }
-}
+  };
 
-    await AsyncStorage.setItem(
-      'lastFuelPrices',
-      JSON.stringify(newPrices)
-    );
-  } catch (error) {
-    console.error(
-      'Erreur lors de la sauvegarde des prix :',
-      error
-    );
-  }
-};
+  // Notification locale si les prix ont changé depuis la dernière ouverture
+  const checkFuelPriceChanges = async (newPrices: any) => {
+    if (!newPrices) return;
+
+    try {
+      const savedPrices = await AsyncStorage.getItem('lastFuelPrices');
+
+      if (savedPrices) {
+        const oldPrices = JSON.parse(savedPrices);
+
+        if (
+          oldPrices.gazole !== newPrices.gazole ||
+          oldPrices.supercarburant !== newPrices.supercarburant ||
+          oldPrices.butane !== newPrices.butane
+        ) {
+          await Notifications.scheduleNotificationAsync({
+            content: {
+              title: 'Prix du carburant mis à jour',
+              body: `Gazole : ${formatPrice(newPrices.gazole)} €/L • Super : ${formatPrice(newPrices.supercarburant)} €/L • Butane : ${formatPrice(newPrices.butane)} €`,
+            },
+            trigger: null,
+          });
+        }
+      }
+
+      await AsyncStorage.setItem(
+        'lastFuelPrices',
+        JSON.stringify(newPrices)
+      );
+    } catch (error) {
+      console.error('Erreur lors de la sauvegarde des prix :', error);
+    }
+  };
   const [fuel, setFuel] = useState<any>(null);
   const [stations, setStations] = useState<any[]>([]);
 
@@ -135,27 +132,33 @@ const checkFuelPriceChanges = async (newPrices: any) => {
     useState<'Gazole' | 'SP95'>('Gazole');
   const [calculatorValue, setCalculatorValue] = useState('');
 
-const calculateFuel = () => {
-  const value = Number(calculatorValue.replace(',', '.'));
+  // Prix utilisé par le calculateur : celui renvoyé par l'API
+  const calculatorPrice: number | null =
+    calculatorFuel === 'Gazole'
+      ? fuel?.prices?.gazole ?? null
+      : fuel?.prices?.supercarburant ?? null;
 
-  if (!value || value <= 0) {
-    return null;
-  }
+  const calculateFuel = () => {
+    const value = Number(calculatorValue.replace(',', '.'));
 
-  const price = calculatorFuel === 'Gazole' ? 1.68 : 1.83;
+    if (!value || value <= 0 || !calculatorPrice) {
+      return null;
+    }
 
-  if (calculatorMode === 'euros') {
+    if (calculatorMode === 'euros') {
+      return {
+        value: value / calculatorPrice,
+        unit: 'L',
+      };
+    }
+
     return {
-      value: value / price,
-      unit: 'L',
+      value: value * calculatorPrice,
+      unit: '€',
     };
-  }
-
-  return {
-    value: value * price,
-    unit: '€',
   };
-};
+
+  const calculatorResult = calculateFuel();
 
 
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -192,30 +195,42 @@ const calculateFuel = () => {
   }, [favorites]);
 
   useEffect(() => {
-  fetch(`${API_URL}/api/fuel/latest`)
-    .then(response => response.json())
-    .then(async result => {
-      setFuel(result);
+    fetch(`${API_URL}/api/fuel/latest`)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Serveur : erreur ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(async result => {
+        if (!result?.prices) {
+          throw new Error('Réponse du serveur invalide');
+        }
 
-      await checkFuelPriceChanges(result.prices);
+        setFuel(result);
+        setLoading(false);
 
-      setLoading(false);
-    })
-    .catch(error => {
-      console.error(
-        'Erreur API carburant:',
-        error
-      );
-      setError(String(error));
-      setLoading(false);
-    });
-}, []);
+        await checkFuelPriceChanges(result.prices);
+      })
+      .catch(error => {
+        console.error('Erreur API carburant:', error);
+        setError(
+          `${error?.message ?? error} — serveur injoignable à ${API_URL} ?`
+        );
+        setLoading(false);
+      });
+  }, []);
 
   useEffect(() => {
     fetch(`${API_URL}/api/stations`)
-      .then(response => response.json())
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Serveur : erreur ${response.status}`);
+        }
+        return response.json();
+      })
       .then(result => {
-        setStations(result);
+        setStations(Array.isArray(result) ? result : []);
         setStationsLoading(false);
       })
       .catch(error => {
@@ -541,17 +556,19 @@ const calculateFuel = () => {
         <View style={styles.sectionHeader}>
           <View>
             <Text style={styles.sectionTitle}>
-              Prix maximums officiels • Septembre 2026
+              Prix maximums officiels
             </Text>
 
             <Text style={styles.sectionSubtitle}>
-              Prix maximums officiels • septembre 2026
+              {formatPeriod(fuel)
+                ? `Arrêté préfectoral • ${formatPeriod(fuel)}`
+                : 'Arrêté préfectoral'}
             </Text>
           </View>
 
-          {fuel?.date_validity && (
+          {!!fuel?.date_validity && (
             <Text style={styles.dateText}>
-              {fuel.date_validity}
+              Depuis le {fuel.date_validity}
             </Text>
           )}
         </View>
@@ -576,15 +593,17 @@ const calculateFuel = () => {
               </Text>
 
               <Text style={styles.priceValue}>
-                {fuel.prices.gazole.toFixed(2)}
+                {formatPrice(fuel.prices.gazole)}
                 <Text style={styles.priceUnit}>
                   {' '}€/L
                 </Text>
               </Text>
 
-              <Text style={styles.variation}>
-                {fuel.variation_gazole}
-              </Text>
+              {!!fuel.variation_gazole && (
+                <Text style={styles.variation}>
+                  {fuel.variation_gazole}
+                </Text>
+              )}
             </View>
 
             <View style={styles.priceCard}>
@@ -593,15 +612,17 @@ const calculateFuel = () => {
               </Text>
 
               <Text style={styles.priceValue}>
-                {fuel.prices.supercarburant.toFixed(2)}
+                {formatPrice(fuel.prices.supercarburant)}
                 <Text style={styles.priceUnit}>
                   {' '}€/L
                 </Text>
               </Text>
 
-              <Text style={styles.variation}>
-                {fuel.variation_sp95}
-              </Text>
+              {!!fuel.variation_sp95 && (
+                <Text style={styles.variation}>
+                  {fuel.variation_sp95}
+                </Text>
+              )}
             </View>
 
             <View style={styles.priceCard}>
@@ -610,15 +631,17 @@ const calculateFuel = () => {
               </Text>
 
               <Text style={styles.priceValue}>
-                {fuel.prices.butane.toFixed(2)}
+                {formatPrice(fuel.prices.butane)}
                 <Text style={styles.priceUnit}>
                   {' '}€
                 </Text>
               </Text>
 
-              <Text style={styles.variation}>
-                {fuel.variation_butane}
-              </Text>
+              {!!fuel.variation_butane && (
+                <Text style={styles.variation}>
+                  {fuel.variation_butane}
+                </Text>
+              )}
             </View>
           </View>
         ) : (
@@ -775,7 +798,7 @@ const calculateFuel = () => {
                     styles.calculatorFuelTextActive,
                 ]}
               >
-                Gazole · 1,68 €
+                Gazole · {formatPrice(fuel?.prices?.gazole)} €
               </Text>
             </TouchableOpacity>
 
@@ -794,7 +817,7 @@ const calculateFuel = () => {
                     styles.calculatorFuelTextActive,
                 ]}
               >
-                Super · 1,83 €
+                Super · {formatPrice(fuel?.prices?.supercarburant)} €
               </Text>
             </TouchableOpacity>
           </View>
@@ -811,19 +834,23 @@ const calculateFuel = () => {
             }
           />
 
-          {calculatorValue && calculateFuel() && (
+          {calculatorResult !== null && (
             <View style={styles.calculatorResult}>
               <Text style={styles.calculatorResultLabel}>
                 Résultat
               </Text>
 
               <Text style={styles.calculatorResultValue}>
-                {calculateFuel()!.value
-                  .toFixed(2)
-                  .replace('.', ',')}{' '}
-                {calculateFuel()!.unit}
+                {formatPrice(calculatorResult.value)}{' '}
+                {calculatorResult.unit}
               </Text>
             </View>
+          )}
+
+          {!calculatorPrice && calculatorValue.length > 0 && (
+            <Text style={styles.emptyText}>
+              Prix indisponible : connexion au serveur nécessaire.
+            </Text>
           )}
         </View>
 
@@ -877,19 +904,19 @@ const calculateFuel = () => {
                           </View>
                         )}
 
-                      {station.brand && (
+                      {!!station.brand && (
                         <Text style={styles.calloutText}>
                           {station.brand}
                         </Text>
                       )}
 
-                      {station.address && (
+                      {!!station.address && (
                         <Text style={styles.calloutText}>
                           {station.address}
                         </Text>
                       )}
 
-                      {station.city && (
+                      {!!station.city && (
                         <Text style={styles.calloutText}>
                           {station.city}
                         </Text>
@@ -915,19 +942,13 @@ const calculateFuel = () => {
 
                           {station.gazole === 1 && (
                             <Text style={styles.calloutPrice}>
-                              Gazole : {fuel.gazole} €/L max.
+                              Gazole : {formatPrice(fuel.prices?.gazole)} €/L max.
                             </Text>
                           )}
 
-                          {station.sp95 === 1 && (
+                          {(station.sp95 === 1 || station.sp98 === 1) && (
                             <Text style={styles.calloutPrice}>
-                              Supercarburant : {fuel.sp95} €/L max.
-                            </Text>
-                          )}
-
-                          {station.sp98 === 1 && (
-                            <Text style={styles.calloutPrice}>
-                              Supercarburant : {fuel.sp95} €/L max.
+                              Supercarburant : {formatPrice(fuel.prices?.supercarburant)} €/L max.
                             </Text>
                           )}
 
@@ -961,19 +982,19 @@ const calculateFuel = () => {
                       {selectedStation.name || 'Station-service'}
                     </Text>
 
-                    {selectedStation.brand && (
+                    {!!selectedStation.brand && (
                       <Text style={styles.selectedStationText}>
                         {selectedStation.brand}
                       </Text>
                     )}
 
-                    {selectedStation.address && (
+                    {!!selectedStation.address && (
                       <Text style={styles.selectedStationText}>
                         {selectedStation.address}
                       </Text>
                     )}
 
-                    {selectedStation.city && (
+                    {!!selectedStation.city && (
                       <Text style={styles.selectedStationText}>
                         {selectedStation.city}
                       </Text>
