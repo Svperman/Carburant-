@@ -40,6 +40,12 @@ export function StationCallout({ station, prices, showDistance }: Props) {
         {fuels.length > 0 ? fuels.map(f => `• ${f}`).join('\n') : 'Non renseigné'}
       </Text>
 
+      {station.fuels_estimated === 1 && (
+        <Text style={styles.note}>
+          À confirmer : carburants plafonnés vendus dans les stations de l'île
+        </Text>
+      )}
+
       {prices && (
         <>
           <Text style={styles.subtitle}>Plafonds officiels</Text>
@@ -106,6 +112,13 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 12,
     color: '#555',
+    marginBottom: 3,
+  },
+
+  note: {
+    fontSize: 11,
+    fontStyle: 'italic',
+    color: C.subtle,
     marginBottom: 3,
   },
 

@@ -101,6 +101,24 @@ function convertStation(element) {
   // Complément manuel, utilisé seulement si OSM ne donne pas l'information
   const manual = MANUAL_NAMES[stationId] || {};
 
+  const fuels = {
+    Gazole: fuelValue(tags, 'fuel:diesel'),
+    SP95: fuelValue(tags, 'fuel:octane_95'),
+    SP98: fuelValue(tags, 'fuel:octane_98'),
+    E10: fuelValue(tags, 'fuel:e10'),
+    GPL: fuelValue(tags, 'fuel:lpg')
+  };
+
+  // Aucun carburant renseigné dans OSM : on met par défaut les deux
+  // carburants plafonnés par la préfecture (gazole + sans-plomb),
+  // vendus dans les stations de l'île, en les marquant "à confirmer".
+  const fuelsEstimated = Object.values(fuels).every(value => value === null);
+
+  if (fuelsEstimated) {
+    fuels.Gazole = 1;
+    fuels.SP95 = 1;
+  }
+
   return {
     stationId,
 
@@ -118,13 +136,9 @@ function convertStation(element) {
 
     longitude: coordinates.longitude,
 
-    fuels: {
-      Gazole: fuelValue(tags, 'fuel:diesel'),
-      SP95: fuelValue(tags, 'fuel:octane_95'),
-      SP98: fuelValue(tags, 'fuel:octane_98'),
-      E10: fuelValue(tags, 'fuel:e10'),
-      GPL: fuelValue(tags, 'fuel:lpg')
-    },
+    fuels,
+
+    fuelsEstimated,
 
     openingHours: tags.opening_hours || '',
 

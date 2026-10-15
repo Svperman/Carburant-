@@ -64,6 +64,7 @@ class Database {
         opening_hours TEXT,
         source TEXT,
         source_id TEXT,
+        fuels_estimated INTEGER DEFAULT 0,
         last_update TEXT,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -77,8 +78,16 @@ class Database {
     });
 
     // Anciennes bases : ajoute les colonnes manquantes (sans toucher aux données)
-    ['brand', 'opening_hours', 'source', 'source_id'].forEach((column) => {
-      this.db.run(`ALTER TABLE stations ADD COLUMN ${column} TEXT`, (err) => {
+    [
+      'brand TEXT',
+      'opening_hours TEXT',
+      'source TEXT',
+      'source_id TEXT',
+      // 1 = carburants non renseignés dans OSM, Gazole + SP95 mis par défaut
+      'fuels_estimated INTEGER DEFAULT 0',
+    ].forEach((definition) => {
+      const column = definition.split(' ')[0];
+      this.db.run(`ALTER TABLE stations ADD COLUMN ${definition}`, (err) => {
         if (err && !/duplicate column/i.test(err.message)) {
           console.error(`❌ Erreur ajout colonne stations.${column}:`, err.message);
         }
@@ -200,10 +209,11 @@ class Database {
           opening_hours,
           source,
           source_id,
+          fuels_estimated,
           last_update,
           updated_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
 
         ON CONFLICT(station_id) DO UPDATE SET
           name = excluded.name,
@@ -221,6 +231,7 @@ class Database {
           opening_hours = excluded.opening_hours,
           source = excluded.source,
           source_id = excluded.source_id,
+          fuels_estimated = excluded.fuels_estimated,
           last_update = excluded.last_update,
           updated_at = CURRENT_TIMESTAMP
       `;
@@ -244,6 +255,7 @@ class Database {
           station.openingHours,
           station.source,
           station.sourceId,
+          station.fuelsEstimated ? 1 : 0,
           station.lastUpdate
         ],
         function(err) {

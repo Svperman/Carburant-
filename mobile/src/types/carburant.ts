@@ -34,6 +34,8 @@ export type Station = {
   sp98?: number | null;
   e10?: number | null;
   gpl?: number | null;
+  // 1 = carburants non renseignés, Gazole + SP95 mis par défaut
+  fuels_estimated?: number | null;
   // Ajoutée côté appli en mode "autour de moi"
   distance?: number;
 };
