@@ -1,0 +1,23 @@
+{
+  "description": "Prix maximums officiels à La Réunion (arrêtés préfectoraux), un relevé par mois. Butane : bouteille de 12,5 kg, prix avant aide régionale.",
+  "sources": [
+    "https://www.kiprix.com/prix-des-carburants/la-reunion",
+    "https://guide-reunion.fr/prix-du-carburant/",
+    "https://guide-reunion.fr/breves/detail/prix-essence-gazole-gaz-janvier-2026/",
+    "https://guide-reunion.fr/fileadmin/images/actus/gaz-carburant/2026-04-29-communique-prix-du-carburant-en-mai-2026.pdf",
+    "https://prix-carburant.eu/article/prix-carburants-outre-mer-prefet-fixe-prix-chaque-mois"
+  ],
+  "prices": [
+    { "month": "2025-12", "gazole": 1.29, "sp95": 1.57, "butane": 18.48 },
+    { "month": "2026-01", "gazole": 1.23, "sp95": 1.56, "butane": 18.59 },
+    { "month": "2026-02", "gazole": 1.22, "sp95": 1.51, "butane": 18.98 },
+    { "month": "2026-03", "gazole": 1.25, "sp95": 1.54, "butane": 19.08 },
+    { "month": "2026-04", "gazole": 1.77, "sp95": 1.96, "butane": 19.27 },
+    { "month": "2026-05", "gazole": 1.83, "sp95": 1.93, "butane": 21.90 },
+    { "month": "2026-06", "gazole": 1.71, "sp95": 1.94, "butane": 22.06 },
+    { "month": "2026-07", "gazole": 1.53, "sp95": 1.82, "butane": 22.29 },
+    { "month": "2026-08", "gazole": 1.55, "sp95": 1.78, "butane": 20.29 },
+    { "month": "2026-09", "gazole": 1.68, "sp95": 1.83, "butane": 20.60 },
+    { "month": "2026-10", "gazole": 1.80, "sp95": 2.00, "butane": 20.81 }
+  ]
+}

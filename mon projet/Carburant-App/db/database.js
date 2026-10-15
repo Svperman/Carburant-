@@ -17,7 +17,10 @@ class Database {
       console.log('✅ Base de données connectée');
       // serialize : les requêtes s'exécutent dans l'ordre
       // (création des tables avant l'ajout de colonnes)
-      this.db.serialize(() => this.createTables());
+      this.db.serialize(() => {
+        this.createTables();
+        this.seedPriceHistory();
+      });
     });
   }
 
@@ -114,6 +117,106 @@ class Database {
       } else {
         console.log('✅ Table "station_prices" prête');
       }
+    });
+  }
+
+  /**
+   * Ajoute en base l'historique de data/price-history.json
+   * pour les mois qui n'y sont pas encore (ne remplace jamais un relevé existant).
+   */
+  seedPriceHistory() {
+    let history = [];
+    try {
+      history = require('../data/price-history.json').prices || [];
+    } catch {
+      return;
+    }
+
+    this.db.all(`SELECT date_validity FROM prices`, (err, rows) => {
+      if (err) {
+        console.error('❌ Lecture historique des prix :', err.message);
+        return;
+      }
+
+      const existing = new Set((rows || []).map(row => row.date_validity));
+      let previous = null;
+      let added = 0;
+
+      for (const entry of history) {
+        const [year, month] = entry.month.split('-');
+        const dateValidity = `01/${month}/${year}`;
+
+        if (!existing.has(dateValidity)) {
+          const variation = (value, prev) => {
+            if (prev === null || prev === undefined) return '';
+            if (value - prev > 0.001) return '▲ hausse';
+            if (value - prev < -0.001) return '▼ baisse';
+            return '= stable';
+          };
+
+          this.addPrice({
+            date: `${year}-${month}-01`,
+            gazole: entry.gazole,
+            sp95: entry.sp95,
+            butane: entry.butane,
+            gazolePrev: previous?.gazole ?? null,
+            sp95Prev: previous?.sp95 ?? null,
+            butanePrev: previous?.butane ?? null,
+            variationGazole: variation(entry.gazole, previous?.gazole),
+            variationSp95: variation(entry.sp95, previous?.sp95),
+            variationButane: variation(entry.butane, previous?.butane),
+            dateValidity,
+            errorMessage: null,
+          }).catch(error =>
+            console.error(`❌ Historique ${entry.month} :`, error.message)
+          );
+          added++;
+        }
+
+        previous = entry;
+      }
+
+      if (added > 0) {
+        console.log(`✅ Historique des prix : ${added} mois ajoutés`);
+      }
+    });
+  }
+
+  /**
+   * Un relevé par mois (le plus récent si plusieurs), du plus ancien au plus récent.
+   */
+  getPriceHistory() {
+    return new Promise((resolve, reject) => {
+      this.db.all(
+        `SELECT * FROM prices
+         WHERE gazole IS NOT NULL AND sp95 IS NOT NULL
+         ORDER BY id ASC`,
+        (err, rows) => {
+          if (err) return reject(err);
+
+          // "01/10/2026" → "2026-10" ; à défaut on prend la date du relevé
+          const monthOf = row => {
+            const match = (row.date_validity || '').match(/^\d{2}\/(\d{2})\/(\d{4})$/);
+            return match ? `${match[2]}-${match[1]}` : (row.date || '').slice(0, 7);
+          };
+
+          const byMonth = new Map();
+          for (const row of rows || []) {
+            byMonth.set(monthOf(row), row);
+          }
+
+          resolve(
+            [...byMonth.entries()]
+              .sort(([a], [b]) => a.localeCompare(b))
+              .map(([month, row]) => ({
+                month,
+                gazole: row.gazole,
+                sp95: row.sp95,
+                butane: row.butane,
+              }))
+          );
+        }
+      );
     });
   }
 

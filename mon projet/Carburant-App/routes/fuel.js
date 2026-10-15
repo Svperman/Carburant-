@@ -4,11 +4,11 @@ const { runSynchronization } = require('../scheduler/fuelScheduler');
 // Prix maximums officiels utilisés seulement si la base est vide
 // (premier lancement, avant le premier relevé automatique).
 const FALLBACK = {
-  date: '2026-09-01',
-  date_validity: '01/09/2026',
-  gazole: 1.69,
-  sp95: 1.83,
-  butane: 20.60,
+  date: '2026-10-01',
+  date_validity: '01/10/2026',
+  gazole: 1.80,
+  sp95: 2.00,
+  butane: 20.81,
 };
 
 /**
@@ -50,6 +50,20 @@ module.exports = function fuelRouter(db) {
       res.json({ success: true, data: prices });
     } catch (error) {
       console.error('Erreur GET /api/fuel :', error);
+      res.status(500).json({ success: false, error: error.message });
+    }
+  });
+
+  // Évolution mensuelle des prix, du plus ancien au plus récent
+  // ?months=12 pour limiter aux N derniers mois
+  router.get('/history', async (req, res) => {
+    try {
+      const history = await db.getPriceHistory();
+      const months = Number(req.query.months);
+      const data = months > 0 ? history.slice(-months) : history;
+      res.json({ success: true, data });
+    } catch (error) {
+      console.error('Erreur GET /api/fuel/history :', error);
       res.status(500).json({ success: false, error: error.message });
     }
   });

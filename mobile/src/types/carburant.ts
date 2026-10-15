@@ -20,6 +20,14 @@ export type FuelData = {
   fromDatabase?: boolean;
 };
 
+// Un mois de GET /api/fuel/history (month = "2026-10")
+export type PriceHistoryPoint = {
+  month: string;
+  gazole: number | null;
+  sp95: number | null;
+  butane: number | null;
+};
+
 // Une station de GET /api/stations (1 = carburant disponible)
 export type Station = {
   station_id: string;

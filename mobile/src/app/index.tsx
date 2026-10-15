@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FuelCalculator } from '@/components/carburant/fuel-calculator';
 import { HomeHeader } from '@/components/carburant/home-header';
 import { LocationControls } from '@/components/carburant/location-controls';
+import { PriceHistoryChart } from '@/components/carburant/price-history-chart';
 import { PriceSection } from '@/components/carburant/price-section';
 import { SearchBar } from '@/components/carburant/search-bar';
 import { SelectedStationCard } from '@/components/carburant/selected-station-card';
@@ -15,6 +16,7 @@ import { StationFilters } from '@/components/carburant/station-filters';
 import { StationsMap } from '@/components/carburant/stations-map';
 import { useFavorites } from '@/hooks/use-favorites';
 import { useFuelPrices } from '@/hooks/use-fuel-prices';
+import { usePriceHistory } from '@/hooks/use-price-history';
 import { useStations } from '@/hooks/use-stations';
 import { sendTestNotification } from '@/lib/price-notifications';
 import { registerForPushNotifications } from '@/lib/push-notifications';
@@ -28,6 +30,11 @@ export default function HomeScreen() {
   const { fuel, loading: fuelLoading, error: fuelError } = useFuelPrices();
   const { stations, loading: stationsLoading, error: stationsError } = useStations();
   const { favorites, toggleFavorite, isFavorite } = useFavorites();
+  const {
+    history,
+    loading: historyLoading,
+    error: historyError,
+  } = usePriceHistory();
 
   const [search, setSearch] = useState('');
   const [fuelFilter, setFuelFilter] = useState<FuelFilter>('Tous');
@@ -166,6 +173,12 @@ export default function HomeScreen() {
         />
 
         <PriceSection fuel={fuel} loading={fuelLoading} error={fuelError} />
+
+        <PriceHistoryChart
+          history={history}
+          loading={historyLoading}
+          error={historyError}
+        />
 
         <StationFilters
           resultCount={filteredStations.length}
