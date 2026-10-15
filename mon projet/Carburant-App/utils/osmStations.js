@@ -22,17 +22,27 @@ const OSM_CACHE_FILE = path.join(DATA_DIR, 'osm-stations.cache.json');
 const GEOCODE_CACHE_FILE = path.join(DATA_DIR, 'geocode.cache.json');
 const MANUAL_NAMES_FILE = path.join(DATA_DIR, 'station-names.json');
 
+// Serveurs Overpass gratuits, essayés dans l'ordre (souvent surchargés)
 const OVERPASS_URLS = [
   'https://overpass-api.de/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
 ];
 
+// Nombre de tours sur la liste de serveurs, avec une pause entre chaque tour
+const OVERPASS_ROUNDS = 3;
+const OVERPASS_RETRY_DELAY_MS = 15000;
+
+// Rectangle autour de La Réunion (sud, ouest, nord, est) :
+// beaucoup plus léger pour le serveur qu'une recherche par zone administrative
+const REUNION_BBOX = '-21.40,55.20,-20.85,55.85';
+
 const OVERPASS_QUERY = `
-[out:json][timeout:90];
-area["ISO3166-2"="FR-RE"]->.reunion;
+[out:json][timeout:60];
 (
-  node["amenity"="fuel"](area.reunion);
-  way["amenity"="fuel"](area.reunion);
+  node["amenity"="fuel"](${REUNION_BBOX});
+  way["amenity"="fuel"](${REUNION_BBOX});
 );
 out center tags;
 `;
@@ -79,32 +89,46 @@ function writeJson(file, data) {
 async function downloadFromOverpass() {
   let lastError;
 
-  for (const url of OVERPASS_URLS) {
-    try {
-      const response = await axios.post(
-        url,
-        new URLSearchParams({ data: OVERPASS_QUERY }).toString(),
-        {
-          timeout: 120000,
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-            'User-Agent': USER_AGENT,
-          },
-        }
+  for (let round = 1; round <= OVERPASS_ROUNDS; round++) {
+    if (round > 1) {
+      console.log(
+        `⏳ Serveurs OSM occupés, nouvel essai dans ${OVERPASS_RETRY_DELAY_MS / 1000} s ` +
+        `(tentative ${round}/${OVERPASS_ROUNDS})...`
       );
+      await sleep(OVERPASS_RETRY_DELAY_MS);
+    }
 
-      const elements = response.data?.elements;
-      if (Array.isArray(elements) && elements.length > 0) {
-        return elements;
+    for (const url of OVERPASS_URLS) {
+      try {
+        return await downloadFrom(url);
+      } catch (error) {
+        lastError = error;
+        console.warn(`⚠️ Overpass indisponible (${url}) : ${error.message}`);
       }
-      lastError = new Error('Réponse Overpass vide');
-    } catch (error) {
-      lastError = error;
-      console.warn(`⚠️ Overpass indisponible (${url}) : ${error.message}`);
     }
   }
 
   throw lastError;
+}
+
+async function downloadFrom(url) {
+  const response = await axios.post(
+    url,
+    new URLSearchParams({ data: OVERPASS_QUERY }).toString(),
+    {
+      timeout: 90000,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': USER_AGENT,
+      },
+    }
+  );
+
+  const elements = response.data?.elements;
+  if (!Array.isArray(elements) || elements.length === 0) {
+    throw new Error('réponse vide');
+  }
+  return elements;
 }
 
 async function loadOsmElements({ online }) {
