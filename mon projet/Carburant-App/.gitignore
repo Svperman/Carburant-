@@ -11,3 +11,6 @@ build/
 .vscode/
 .idea/
 data/carburant.db
+
+# Caches générés automatiquement (stations OSM, géocodage)
+data/*.cache.json

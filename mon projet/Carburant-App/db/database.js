@@ -15,7 +15,9 @@ class Database {
       }
 
       console.log('✅ Base de données connectée');
-      this.createTables();
+      // serialize : les requêtes s'exécutent dans l'ordre
+      // (création des tables avant l'ajout de colonnes)
+      this.db.serialize(() => this.createTables());
     });
   }
 

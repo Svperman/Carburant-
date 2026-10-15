@@ -8,6 +8,7 @@ const fuelRouter = require('./routes/fuel');
 const stationsRouter = require('./routes/stations');
 const notificationsRouter = require('./routes/notifications');
 const scheduleFuelUpdate = require('./scheduler/fuelScheduler');
+const scheduleStationSync = require('./scheduler/stationScheduler');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -76,6 +77,7 @@ if (require.main === module) {
     
     // Activer l'automatisation des mises à jour
     scheduleFuelUpdate(db);
+    scheduleStationSync(db);
     console.log('⏰ Tâche de mise à jour planifiée (dès le 1er du mois)');
   });
 }
