@@ -5,6 +5,13 @@ const Database = require('../db/database');
 
 const JSON_FILE = path.join(__dirname, '..', 'reunion_stations.json');
 
+// Noms et adresses complétés à la main pour les stations sans nom dans OSM
+// (localisation retrouvée par géocodage inverse OpenStreetMap / Nominatim)
+const NAMES_FILE = path.join(__dirname, '..', 'data', 'station-names.json');
+const MANUAL_NAMES = fs.existsSync(NAMES_FILE)
+  ? JSON.parse(fs.readFileSync(NAMES_FILE, 'utf8'))
+  : {};
+
 console.log('========================================');
 console.log(' IMPORT DES STATIONS OSM - LA RÉUNION');
 console.log('========================================');
@@ -91,18 +98,21 @@ function convertStation(element) {
     address = tags.address || '';
   }
 
+  // Complément manuel, utilisé seulement si OSM ne donne pas l'information
+  const manual = MANUAL_NAMES[stationId] || {};
+
   return {
     stationId,
 
-    name: tags.name || tags.brand || 'Station sans nom',
+    name: tags.name || manual.name || tags.brand || 'Station sans nom',
 
-    brand: tags.brand || '',
+    brand: tags.brand || tags.operator || '',
 
-    address,
+    address: address || manual.address || '',
 
-    postalCode: tags['addr:postcode'] || '',
+    postalCode: tags['addr:postcode'] || manual.postalCode || '',
 
-    city: tags['addr:city'] || '',
+    city: tags['addr:city'] || manual.city || '',
 
     latitude: coordinates.latitude,
 

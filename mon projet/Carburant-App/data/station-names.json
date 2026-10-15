@@ -1,0 +1,116 @@
+{
+  "osm_node_506305285": {
+    "name": "Ola Energy Mare à Citrons",
+    "address": "Rue Georges Pompidou",
+    "city": "Salazie",
+    "postalCode": "97433"
+  },
+  "osm_node_1505986887": {
+    "name": "Elf Le Cap Saint-Leu",
+    "address": "Rue du Général Lambert",
+    "city": "Saint-Leu",
+    "postalCode": "97436"
+  },
+  "osm_node_1505986888": {
+    "name": "Total Le Cap Saint-Leu",
+    "address": "Ruelle 46",
+    "city": "Saint-Leu",
+    "postalCode": "97436"
+  },
+  "osm_node_2184780606": {
+    "name": "Engen L'Étang-Salé",
+    "address": "Route des Tamarins",
+    "city": "L'Étang-Salé",
+    "postalCode": "97427"
+  },
+  "osm_node_4588499328": {
+    "name": "Engen La Ressource",
+    "address": "Rue Fushia",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_8817568251": {
+    "name": "Station Secteur Rio",
+    "address": "Avenue de la République",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_10213480456": {
+    "name": "Station Bras-Fusil",
+    "address": "N3",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480461": {
+    "name": "Shell Savanna",
+    "address": "Route de Savannah",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_10213480468": {
+    "name": "Vito Le Portail",
+    "address": "",
+    "city": "Saint-Leu",
+    "postalCode": "97424"
+  },
+  "osm_node_10214303949": {
+    "name": "Engen L'Éperon",
+    "address": "Rue Bassin Massoute",
+    "city": "Saint-Paul",
+    "postalCode": "97435"
+  },
+  "osm_node_10214303959": {
+    "name": "Station Sainte-Anne",
+    "address": "N2",
+    "city": "Saint-Benoît",
+    "postalCode": "97437"
+  },
+  "osm_node_10861970705": {
+    "name": "Engen Ilet Savannah",
+    "address": "Chemin de la Digue",
+    "city": "Saint-Paul",
+    "postalCode": "97411"
+  },
+  "osm_node_11401089844": {
+    "name": "Station Bras-Fusil (2)",
+    "address": "N3",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_12669587098": {
+    "name": "Station Bois d'Olives",
+    "address": "",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_12909217169": {
+    "name": "Station Quartier Français",
+    "address": "Rue des Lauriers",
+    "city": "Sainte-Suzanne",
+    "postalCode": "97441"
+  },
+  "osm_way_75851035": {
+    "name": "Station Secteur Rio (2)",
+    "address": "",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_way_146876015": {
+    "name": "Station Saint-Gilles-les-Hauts",
+    "address": "Rue Joseph Hubert",
+    "city": "Saint-Paul",
+    "postalCode": "97435"
+  },
+  "osm_way_147828570": {
+    "name": "Station Le Dix-Septième",
+    "address": "Chemin du Fargeau",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_way_147899043": {
+    "name": "Shell Saint-Laurent",
+    "address": "Route du Littoral",
+    "city": "La Possession",
+    "postalCode": "97419"
+  }
+}

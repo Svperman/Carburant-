@@ -50,6 +50,7 @@ class Database {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         station_id TEXT UNIQUE NOT NULL,
         name TEXT,
+        brand TEXT,
         address TEXT,
         postal_code TEXT,
         city TEXT,
@@ -60,6 +61,9 @@ class Database {
         sp98 REAL,
         e10 REAL,
         gpl REAL,
+        opening_hours TEXT,
+        source TEXT,
+        source_id TEXT,
         last_update TEXT,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -70,6 +74,15 @@ class Database {
       } else {
         console.log('✅ Table "stations" prête');
       }
+    });
+
+    // Anciennes bases : ajoute les colonnes manquantes (sans toucher aux données)
+    ['brand', 'opening_hours', 'source', 'source_id'].forEach((column) => {
+      this.db.run(`ALTER TABLE stations ADD COLUMN ${column} TEXT`, (err) => {
+        if (err && !/duplicate column/i.test(err.message)) {
+          console.error(`❌ Erreur ajout colonne stations.${column}:`, err.message);
+        }
+      });
     });
         this.db.run(`
       CREATE TABLE IF NOT EXISTS station_prices (
