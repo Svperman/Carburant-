@@ -1,0 +1,710 @@
+{
+  "osm_node_10213480451": {
+    "address": "Rue Georges Pompidou",
+    "locality": "Bras-Fusil",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480452": {
+    "address": "Rue Georges Pompidou",
+    "locality": "Bras-Fusil",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480453": {
+    "address": "Chemin Goyaves",
+    "locality": "Beaulieu",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480454": {
+    "address": "Rue Lucien Duchemann",
+    "locality": "Bras-Fusil",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480455": {
+    "address": "N 2",
+    "locality": "Bras-Fusil",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480457": {
+    "address": "N 2",
+    "locality": "Le Petit Brûlé",
+    "city": "Sainte-Rose",
+    "postalCode": "97439"
+  },
+  "osm_node_10213480459": {
+    "address": "Rue de la République",
+    "locality": "Bras des Calumets",
+    "city": "La Plaine-des-Palmistes",
+    "postalCode": "97431"
+  },
+  "osm_node_10213480460": {
+    "address": "Rue des Trois Mares",
+    "locality": "Bras-Sec",
+    "city": "Cilaos",
+    "postalCode": "97413"
+  },
+  "osm_node_10213480462": {
+    "address": "Rue Saint-Louis",
+    "locality": "Savanna",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_10213480463": {
+    "address": "Chaussée Royale",
+    "locality": "Plateau Caillou",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_10213480464": {
+    "address": "Rue des Tamarins",
+    "locality": "Grand Fond",
+    "city": "Saint-Paul",
+    "postalCode": "97434"
+  },
+  "osm_node_10213480465": {
+    "address": "Rue du Général de Gaulle",
+    "locality": "Domaine D'Anjou",
+    "city": "Saint-Gilles-les-Bains",
+    "postalCode": "97434"
+  },
+  "osm_node_10213480466": {
+    "address": "Rue du Général de Gaulle",
+    "locality": "Carosse",
+    "city": "Saint-Gilles-les-Bains",
+    "postalCode": "97434"
+  },
+  "osm_node_10213480467": {
+    "address": "Route des Plages",
+    "locality": "Carosse",
+    "city": "Saint-Gilles-les-Bains",
+    "postalCode": "97434"
+  },
+  "osm_node_10213480469": {
+    "address": "Avenue Général de Gaulle",
+    "locality": "Le Bois de Nèfles Cadet",
+    "city": "Les Avirons",
+    "postalCode": "97425"
+  },
+  "osm_node_10213480470": {
+    "address": "Avenue Raymond Barre",
+    "locality": "Le Lambert",
+    "city": "L'Étang-Salé",
+    "postalCode": "97427"
+  },
+  "osm_node_10213480471": {
+    "address": "Avenue du Docteur Raymond Vergès",
+    "locality": "Plateau Goyaves",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_10213480472": {
+    "address": "Avenue de Toulouse",
+    "locality": "Plateau Goyaves",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_10213480473": {
+    "address": "Avenue du Docteur Raymond Vergès",
+    "locality": "Plateau Goyaves",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_10213480474": {
+    "address": "Rue Marius et Ary Leblond",
+    "locality": "La Ravine Blanche",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_10213480475": {
+    "address": "Boulevard Bank",
+    "locality": "La Ravine Blanche",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_10213480476": {
+    "address": "Avenue Président Mitterrand",
+    "locality": "Terre Sainte",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_10213480477": {
+    "address": "N 2",
+    "locality": "Terre Sainte",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_10213480478": {
+    "address": "Rue Raphaël Babet",
+    "locality": "Les Jacques",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_node_10214303950": {
+    "address": "Rue du Docteur Henri Roussel",
+    "locality": "Le Tampon",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_10214303951": {
+    "address": "Rue Marcel Pagnol",
+    "locality": "Vincendo",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_node_10214303953": {
+    "address": "Avenue Pierre Mendès-France",
+    "locality": "Village Desprez",
+    "city": "Sainte-Suzanne",
+    "postalCode": "97441"
+  },
+  "osm_node_10214303954": {
+    "address": "Avenue Mahatma Gandhi",
+    "locality": "Quartier Français",
+    "city": "Sainte-Suzanne",
+    "postalCode": "97441"
+  },
+  "osm_node_10214303955": {
+    "address": "Rue de Cambuston",
+    "locality": "Cambuston",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_10214303956": {
+    "address": "Avenue Île-de-France",
+    "locality": "Cambuston",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_10214303957": {
+    "address": "Avenue Île-de-France",
+    "locality": "Secteur Rio",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_10214303958": {
+    "address": "Avenue Bourbon",
+    "locality": "Secteur Rio",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_1063376215": {
+    "address": "Rue Adrien Lagourgue",
+    "locality": "Le Piton Saint-Leu",
+    "city": "Saint-Leu",
+    "postalCode": "97424"
+  },
+  "osm_node_1142286268": {
+    "address": "Rue Gabriel Guist'Hau",
+    "locality": "Plateau Caillou",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_11621962507": {
+    "address": "Rue du Général de Gaulle",
+    "locality": "Les Trois Bassins",
+    "city": "Les Trois-Bassins",
+    "postalCode": "97426"
+  },
+  "osm_node_1279170965": {
+    "address": "Rue Raphaël Babet",
+    "locality": "Les Quais",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_node_12862730750": {
+    "address": "Route Gabriel Macé",
+    "locality": "Prima",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_13049389717": {
+    "address": "Rue Jean Chatel",
+    "locality": "Le Butor",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_13278211630": {
+    "address": "Boulevard du Chaudron",
+    "locality": "Le Chaudron",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_13633322318": {
+    "address": "Route des Palmiers",
+    "locality": "La Montagne",
+    "city": "Saint-Denis",
+    "postalCode": "97417"
+  },
+  "osm_node_13652351933": {
+    "address": "Avenue Maréchal de Lattre de Tassigny",
+    "locality": "Saint-Jacques",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_13694525594": {
+    "address": "Avenue Marcel Hoarau",
+    "locality": "Moufia",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_13694525595": {
+    "address": "Boulevard Notre-Dame-de-la-Trinité",
+    "locality": "Saint-Jacques",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_13694554219": {
+    "address": "Route de la Rivière des Pluies",
+    "locality": "Prima",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_1398569005": {
+    "address": "Rue du Commerce",
+    "locality": "Entre-Deux",
+    "city": "Entre-Deux",
+    "postalCode": "97414"
+  },
+  "osm_node_1505986898": {
+    "address": "Rue du Général Lambert",
+    "locality": "Le Cap Saint-Leu",
+    "city": "Saint-Leu",
+    "postalCode": "97436"
+  },
+  "osm_node_1916800572": {
+    "address": "Rue Pente Nicole",
+    "locality": "La Rivière",
+    "city": "La Rivière",
+    "postalCode": "97421"
+  },
+  "osm_node_1917517125": {
+    "address": "Avenue du Docteur Raymond Vergès",
+    "locality": "Plateau Goyaves",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_2064597275": {
+    "address": "Route Hubert Delisle",
+    "locality": "Le Tampon",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_2378429998": {
+    "address": "N 2002",
+    "locality": "Le Refuge",
+    "city": "Bras-Panon",
+    "postalCode": "97412"
+  },
+  "osm_node_2378435272": {
+    "address": "N 2",
+    "locality": "Le Refuge",
+    "city": "Bras-Panon",
+    "postalCode": "97412"
+  },
+  "osm_node_2459242460": {
+    "address": "Rue Pierre Rivals",
+    "locality": "Le Vingt-Deuxième",
+    "city": "Le Tampon",
+    "postalCode": "97418"
+  },
+  "osm_node_3827924257": {
+    "address": "Route du Littoral",
+    "locality": "La Rivière des Galets",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_node_4002014901": {
+    "address": "Route de l'Entre Deux",
+    "locality": "Bois d'Olives",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4036260351": {
+    "address": "Rue Hubert Delisle",
+    "locality": "Le Quatorzième",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_4036260352": {
+    "address": "Rue Hubert Delisle",
+    "locality": "Le Quatorzième",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_4038104718": {
+    "address": "Rue des Bois de Couleurs",
+    "locality": "Plateau Goyaves",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_4133796594": {
+    "address": "Rue Desbassyns",
+    "locality": "Rivière des Pluies",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_4157893764": {
+    "address": "Rue Marius et Ary Leblond",
+    "locality": "Le Quatorzième",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_4160664358": {
+    "address": "N 3",
+    "locality": "Ligne des Bambous",
+    "city": "Saint-Pierre",
+    "postalCode": "97432"
+  },
+  "osm_node_4174577638": {
+    "address": "Route des Premiers Français",
+    "locality": "Plateau Caillou",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_4294610292": {
+    "address": "Rue Léopold Rambaud",
+    "locality": "Le Butor",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_4296326892": {
+    "address": "Route de Cilaos",
+    "locality": "Plateau Goyaves",
+    "city": "Saint-Louis",
+    "postalCode": "97421"
+  },
+  "osm_node_429777022": {
+    "address": "",
+    "locality": "Malacca",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_node_4314193289": {
+    "address": "Avenue du Docteur Raymond Vergès",
+    "locality": "Plateau Goyaves",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_4332072990": {
+    "address": "Rue du Docteur Schweitzer",
+    "locality": "La Rivière",
+    "city": "La Rivière",
+    "postalCode": "97421"
+  },
+  "osm_node_4376797548": {
+    "address": "Rue de la Fournaise",
+    "locality": "La Ravine Blanche",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4376804626": {
+    "address": "Avenue du Général de Gaulle",
+    "locality": "Anse les Bas",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4524959012": {
+    "address": "Route de la Ligne Paradis",
+    "locality": "La Ligne Paradis",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4640196489": {
+    "address": "Route du Moufia",
+    "locality": "Le Chaudron",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_4689219990": {
+    "address": "Route des Tamarins",
+    "locality": "La Saline",
+    "city": "Saint-Paul",
+    "postalCode": "97422"
+  },
+  "osm_node_4696519694": {
+    "address": "Route des Tamarins",
+    "locality": "La Saline",
+    "city": "Saint-Paul",
+    "postalCode": "97422"
+  },
+  "osm_node_4764500571": {
+    "address": "Ancienne Route Nationale 3",
+    "locality": "Ligne des Bambous",
+    "city": "Saint-Pierre",
+    "postalCode": "97432"
+  },
+  "osm_node_477307220": {
+    "address": "Rue de l'Amitié",
+    "locality": "Prima",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_479720333": {
+    "address": "Boulevard de La Providence",
+    "locality": "La Providence",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_4983301514": {
+    "address": "Rue Marius-et-Ary-Leblond",
+    "locality": "Le Tampon",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_4983449684": {
+    "address": "N 3",
+    "locality": "Le Tampon",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_5260565623": {
+    "address": "Rue Waldeck Rochet",
+    "locality": "Bœuf Mort",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_node_5336249573": {
+    "address": "Rue du Bosquet",
+    "locality": "Moufia",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_6239365385": {
+    "address": "Avenue de l'Europe",
+    "locality": "Le Tampon",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_6330277414": {
+    "address": "N 2",
+    "locality": "Ravine des Chèvres les Bas",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_6776319439": {
+    "address": "Chemin de la Vigie",
+    "locality": "La Montagne",
+    "city": "Saint-Denis",
+    "postalCode": "97417"
+  },
+  "osm_node_7217723827": {
+    "address": "Rue du Général de Gaulle",
+    "locality": "La Convenance",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_7218013724": {
+    "address": "N 2",
+    "locality": "Secteur Rio",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_7218390800": {
+    "address": "N 1",
+    "locality": "La Ravine Blanche",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_7309908564": {
+    "address": "Route de la Ligne Paradis",
+    "locality": "La Ligne Paradis",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_7590111085": {
+    "address": "Rue Alexandre Bègue",
+    "locality": "La Chaloupe Saint-Leu",
+    "city": "Saint-Leu",
+    "postalCode": "97416"
+  },
+  "osm_node_811867030": {
+    "address": "Rue Raphaël Babet",
+    "locality": "Le Butor",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_node_8251730790": {
+    "address": "Rue Marius et Ary Leblond",
+    "locality": "La Ravine Blanche",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_8498257624": {
+    "address": "D 48",
+    "locality": "Saint-André",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_8932389517": {
+    "address": "Avenue du Docteur Raymond Vergès",
+    "locality": "Plateau Goyaves",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_9231750312": {
+    "address": "Rue Nelson Mandela",
+    "locality": "Pichette",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_node_9462794121": {
+    "address": "Rue de la Guyane",
+    "locality": "Moufia",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_9990503917": {
+    "address": "Chaussée Royale",
+    "locality": "Plateau Caillou",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_way_1231633706": {
+    "address": "Rue Joseph Suacot",
+    "locality": "La Croisée",
+    "city": "Petite-Île",
+    "postalCode": "97429"
+  },
+  "osm_way_1234008379": {
+    "address": "Rue Achille Malet",
+    "locality": "Saint-Joseph",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_way_1234276356": {
+    "address": "Rue Jean de Cambiaire",
+    "locality": "Les Lianes",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_way_146929475": {
+    "address": "Rue d'Après",
+    "locality": "Le Butor",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_146937076": {
+    "address": "Boulevard Doret",
+    "locality": "La Providence",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_146951175": {
+    "address": "Rue Amiral Decaen",
+    "locality": "Le Butor",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_146953257": {
+    "address": "Boulevard Doret",
+    "locality": "La Providence",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_147349651": {
+    "address": "Rue Roger Payet",
+    "locality": "Le Chaudron",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_way_147353046": {
+    "address": "Boulevard Lancastel",
+    "locality": "Saint-Jacques",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_147355492": {
+    "address": "Boulevard Jean Jaurès",
+    "locality": "Champ Fleuri",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_way_147655096": {
+    "address": "Rue Roger Payet",
+    "locality": "Rivière des Pluies",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_way_147661039": {
+    "address": "",
+    "locality": "Rivière des Pluies",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_way_147807188": {
+    "address": "Rue Georges Pompidou",
+    "locality": "Le Quatorzième",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_way_168797921": {
+    "address": "Rue Louise et Jouan",
+    "locality": "Le Guillaume",
+    "city": "Saint-Paul",
+    "postalCode": "97423"
+  },
+  "osm_way_379496591": {
+    "address": "Avenue de la Compagnie des Indes",
+    "locality": "La Rivière des Galets",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_way_437907497": {
+    "address": "Avenue de la Palestine",
+    "locality": "Sainte-Thérèse",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_way_508262948": {
+    "address": "Boulevard Lacaussade",
+    "locality": "Saint-Jacques",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_508268185": {
+    "address": "Rue Léopold Rambaud",
+    "locality": "Saint-Jacques",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_508788877": {
+    "address": "Rue Marius et Ary Leblond",
+    "locality": "Le Quatorzième",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_way_65397132": {
+    "address": "Avenue Rico Carpaye",
+    "locality": "Malacca",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_way_65397171": {
+    "address": "Avenue Rico Carpaye",
+    "locality": "Malacca",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_way_67683339": {
+    "address": "N 1",
+    "locality": "Saint-Pierre",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_way_739186119": {
+    "address": "Rue Yves Dalleau",
+    "locality": "Le Port",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_way_77768662": {
+    "address": "Rue Regnault Étienne (Bdn)",
+    "locality": "La Plaine",
+    "city": "Saint-Paul",
+    "postalCode": "97411"
+  }
+}
