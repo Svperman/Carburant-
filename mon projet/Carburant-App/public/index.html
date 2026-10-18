@@ -327,12 +327,13 @@
   </div>
 
   <script>
-    const API_URL = 'http://localhost:5000/api/fuel';
+    // Même serveur que la page (fonctionne en local et une fois en ligne)
+    const API_URL = '/api/fuel';
 
     // Charger les prix au démarrage
     window.addEventListener('load', () => {
       loadPrices();
-      setInterval(loadPrices, 60000); // Actualiser chaque minute
+      setInterval(loadPrices, 10 * 60 * 1000); // Actualiser toutes les 10 minutes
     });
 
     async function loadPrices() {
@@ -347,7 +348,9 @@
         }
 
         const prices = data.data;
-        const latest = prices[0];
+        // On ignore les relevés en erreur (sans prix)
+        const valid = prices.filter(p => p.gazole !== null && p.sp95 !== null);
+        const latest = valid[0] || prices[0];
 
         // Afficher les prix actuels
         displayLatestPrices(latest);
@@ -371,9 +374,9 @@
       }
 
       grid.innerHTML = `
-        ${createPriceCard('Gazole', latest.gazole, latest.variation_gazole, latest.date_validity)}
-        ${createPriceCard('SP95', latest.sp95, latest.variation_sp95, latest.date_validity)}
-        ${createPriceCard('Gaz Butane', latest.butane, latest.variation_butane, latest.date_validity)}
+        ${createPriceCard('Gazole', latest.gazole, latest.variation_gazole, latest.date_validity, '€/L')}
+        ${createPriceCard('SP95', latest.sp95, latest.variation_sp95, latest.date_validity, '€/L')}
+        ${createPriceCard('Gaz Butane', latest.butane, latest.variation_butane, latest.date_validity, '€ la bouteille')}
       `;
     }
 
@@ -384,7 +387,7 @@
       return 'stable';
     }
 
-    function createPriceCard(title, price, variation, dateValidity) {
+    function createPriceCard(title, price, variation, dateValidity, unit) {
       const displayPrice = price === null || price === undefined ? 'N/D' : Number(price).toFixed(2);
       const variationClass = getVariationClass(variation);
 
@@ -394,7 +397,7 @@
           <div class="price-content">
             <div class="price-value">
               <span class="price-amount">${displayPrice}</span>
-              <span class="price-unit">€/L</span>
+              <span class="price-unit">${unit}</span>
             </div>
             ${variation ? `<div class="variation ${variationClass}">${variation}</div>` : ''}
           </div>
@@ -412,7 +415,7 @@
 
       tbody.innerHTML = prices.map(p => `
         <tr>
-          <td><strong>${p.date}</strong></td>
+          <td><strong>${p.date_validity || p.date}</strong></td>
           <td>${p.gazole !== null ? Number(p.gazole).toFixed(2) : 'N/D'}</td>
           <td><span class="variation ${getVariationClass(p.variation_gazole)}">${p.variation_gazole || '-'}</span></td>
           <td>${p.sp95 !== null ? Number(p.sp95).toFixed(2) : 'N/D'}</td>

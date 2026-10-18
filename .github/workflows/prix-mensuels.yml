@@ -1,0 +1,47 @@
+# Récupère les nouveaux prix plafonds au début de chaque mois et les ajoute
+# à "mon projet/Carburant-App/data/price-history.json".
+# Si le fichier change, il est enregistré dans le dépôt, ce qui redéploie
+# automatiquement le serveur sur Render avec les nouveaux prix.
+name: Prix mensuels
+
+on:
+  schedule:
+    # 04:00 UTC = 08:00 à La Réunion, les 1er, 2 et 3 du mois
+    # (l'arrêté est parfois publié avec un peu de retard)
+    - cron: '0 4 1,2,3 * *'
+  # Bouton "Run workflow" dans l'onglet Actions, pour lancer à la demande
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mon projet/Carburant-App
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm ci --omit=dev
+
+      - name: Récupérer les prix du mois
+        run: node scripts/update-price-history.js
+
+      - name: Enregistrer s'il y a du nouveau
+        run: |
+          if git diff --quiet -- data/price-history.json; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/price-history.json
+          git commit -m "Prix plafonds : mise à jour automatique"
+          git push
