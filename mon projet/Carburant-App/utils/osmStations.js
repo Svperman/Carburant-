@@ -21,6 +21,9 @@ const FALLBACK_FILE = path.join(ROOT, 'reunion_stations.json');
 const OSM_CACHE_FILE = path.join(DATA_DIR, 'osm-stations.cache.json');
 const GEOCODE_CACHE_FILE = path.join(DATA_DIR, 'geocode.cache.json');
 const MANUAL_NAMES_FILE = path.join(DATA_DIR, 'station-names.json');
+// Rue / commune de chaque station, retrouvées une fois pour toutes
+// (scripts/geocode-stations.js) et enregistrées dans le dépôt
+const PLACES_FILE = path.join(DATA_DIR, 'station-places.json');
 
 // Serveurs Overpass gratuits, essayés dans l'ordre (souvent surchargés)
 const OVERPASS_URLS = [
@@ -200,6 +203,7 @@ async function reverseGeocode(latitude, longitude) {
  * Les résultats sont gardés en cache : une station n'est géocodée qu'une fois.
  */
 async function geocodeUnnamed(elements, manualNames, { online }) {
+  const places = readJson(PLACES_FILE, {});
   const cache = readJson(GEOCODE_CACHE_FILE, {});
   let added = 0;
 
@@ -207,7 +211,7 @@ async function geocodeUnnamed(elements, manualNames, { online }) {
     const stationId = `osm_${element.type}_${element.id}`;
     const tags = element.tags || {};
 
-    if (tags.name || manualNames[stationId] || cache[stationId] || !online) {
+    if (tags.name || manualNames[stationId] || cache[stationId] || places[stationId] || !online) {
       continue;
     }
 
@@ -240,6 +244,8 @@ function fuelValue(tags, tagName) {
   return null;
 }
 
+let PLACES = {};
+
 function convertStation(element, manualNames, geocodeCache) {
   const tags = element.tags || {};
   const stationId = `osm_${element.type}_${element.id}`;
@@ -247,6 +253,7 @@ function convertStation(element, manualNames, geocodeCache) {
 
   const manual = manualNames[stationId] || {};
   const geo = geocodeCache[stationId] || {};
+  const place = PLACES[stationId] || {};
   const brand = tags.brand || tags.operator || '';
 
   const street = tags['addr:street'] || '';
@@ -255,9 +262,8 @@ function convertStation(element, manualNames, geocodeCache) {
     ? `${houseNumber} ${street}`
     : street || tags.address || '';
 
-  const generatedName = geo.locality
-    ? `${brand || 'Station'} ${geo.locality}`
-    : '';
+  const locality = geo.locality || place.locality;
+  const generatedName = locality ? `${brand || 'Station'} ${locality}` : '';
 
   const fuels = {};
   for (const [fuel, tag] of Object.entries(FUEL_TAGS)) {
@@ -279,9 +285,9 @@ function convertStation(element, manualNames, geocodeCache) {
     // Nom construit automatiquement (et donc à rendre unique si besoin)
     nameGenerated: !tags.name && !manual.name && !!generatedName,
     brand,
-    address: osmAddress || manual.address || geo.address || '',
-    postalCode: tags['addr:postcode'] || manual.postalCode || geo.postalCode || '',
-    city: tags['addr:city'] || manual.city || geo.city || '',
+    address: osmAddress || manual.address || geo.address || place.address || '',
+    postalCode: tags['addr:postcode'] || manual.postalCode || geo.postalCode || place.postalCode || '',
+    city: tags['addr:city'] || manual.city || geo.city || place.city || '',
     latitude,
     longitude,
     fuels,
@@ -334,6 +340,7 @@ async function syncStations(db, { online = true } = {}) {
     );
 
     const manualNames = readJson(MANUAL_NAMES_FILE, {});
+    PLACES = readJson(PLACES_FILE, {});
     const { cache, added } = await geocodeUnnamed(fuelElements, manualNames, { online });
 
     const stations = fuelElements
@@ -380,4 +387,14 @@ async function syncStations(db, { online = true } = {}) {
   }
 }
 
-module.exports = { syncStations, convertStation };
+module.exports = {
+  syncStations,
+  convertStation,
+  loadOsmElements,
+  reverseGeocode,
+  getCoordinates,
+  DUPLICATES,
+  PLACES_FILE,
+  MANUAL_NAMES_FILE,
+  NOMINATIM_DELAY_MS,
+};

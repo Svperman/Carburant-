@@ -1,48 +1,69 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
 const STORAGE_KEY = 'carburant_favorites';
 
-// Stations favorites, sauvegardées sur le téléphone
-export function useFavorites() {
-  const [favorites, setFavorites] = useState<string[]>([]);
-  const loaded = useRef(false);
+// Favoris partagés par tous les écrans (Accueil et Stations) :
+// un favori ajouté dans un onglet apparaît tout de suite dans l'autre.
+let favorites: string[] = [];
+let loaded = false;
+let loading: Promise<void> | null = null;
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY)
+function emit() {
+  listeners.forEach(listener => listener());
+}
+
+function load() {
+  if (!loading) {
+    loading = AsyncStorage.getItem(STORAGE_KEY)
       .then(saved => {
-        loaded.current = true;
-        if (saved) {
-          setFavorites(JSON.parse(saved));
-        }
+        if (saved) favorites = JSON.parse(saved);
       })
-      .catch(error => {
-        loaded.current = true;
-        console.error('Erreur favoris:', error);
+      .catch(error => console.error('Erreur favoris:', error))
+      .finally(() => {
+        loaded = true;
+        emit();
       });
-  }, []);
+  }
+  return loading;
+}
 
-  useEffect(() => {
-    // Ne pas écraser les favoris enregistrés avant qu'ils soient chargés
-    if (!loaded.current) return;
-
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(favorites)).catch(error =>
+function setFavorites(next: string[]) {
+  favorites = next;
+  emit();
+  if (loaded) {
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(error =>
       console.error('Erreur sauvegarde favoris:', error)
     );
-  }, [favorites]);
+  }
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+// Stations favorites, sauvegardées sur le téléphone
+export function useFavorites() {
+  const current = useSyncExternalStore(subscribe, () => favorites);
+
+  useEffect(() => {
+    load();
+  }, []);
 
   const toggleFavorite = useCallback((stationId: string) => {
-    setFavorites(current =>
-      current.includes(stationId)
-        ? current.filter(id => id !== stationId)
-        : [...current, stationId]
+    setFavorites(
+      favorites.includes(stationId)
+        ? favorites.filter(id => id !== stationId)
+        : [...favorites, stationId]
     );
   }, []);
 
   const isFavorite = useCallback(
-    (stationId: string) => favorites.includes(stationId),
-    [favorites]
+    (stationId: string) => current.includes(stationId),
+    [current]
   );
 
-  return { favorites, toggleFavorite, isFavorite };
+  return { favorites: current, toggleFavorite, isFavorite };
 }
