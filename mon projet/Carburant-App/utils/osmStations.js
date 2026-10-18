@@ -246,6 +246,47 @@ function fuelValue(tags, tagName) {
 
 let PLACES = {};
 
+// Orthographe unique des marques (OSM contient "TOTAL", "Total Energies", "ViTO"...)
+const BRAND_ALIASES = {
+  total: 'TotalEnergies',
+  'total energies': 'TotalEnergies',
+  totalenergies: 'TotalEnergies',
+  vito: 'Vito',
+  engen: 'Engen',
+  tamoil: 'Tamoil',
+  ola: 'Ola Energy',
+  'ola energy': 'Ola Energy',
+  shell: 'Shell',
+  elf: 'Elf',
+  esso: 'Esso',
+  caltex: 'Caltex',
+};
+
+const normalize = text =>
+  String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+function canonicalBrand(text) {
+  return BRAND_ALIASES[normalize(text)] || text || '';
+}
+
+/**
+ * Un nom est "générique" s'il ne contient que la marque
+ * ("Vito", "Station Engen", "Station service TOTAL"...) : il ne permet pas
+ * de distinguer la station des autres de la même enseigne.
+ */
+function genericBrandName(name) {
+  const core = normalize(name)
+    .replace(/^(station service|station essence|station)\s+/, '')
+    .trim();
+  return BRAND_ALIASES[core] || null;
+}
+
 function convertStation(element, manualNames, geocodeCache) {
   const tags = element.tags || {};
   const stationId = `osm_${element.type}_${element.id}`;
@@ -254,7 +295,7 @@ function convertStation(element, manualNames, geocodeCache) {
   const manual = manualNames[stationId] || {};
   const geo = geocodeCache[stationId] || {};
   const place = PLACES[stationId] || {};
-  const brand = tags.brand || tags.operator || '';
+  const brand = canonicalBrand(tags.brand || tags.operator || '');
 
   const street = tags['addr:street'] || '';
   const houseNumber = tags['addr:housenumber'] || '';
@@ -262,8 +303,15 @@ function convertStation(element, manualNames, geocodeCache) {
     ? `${houseNumber} ${street}`
     : street || tags.address || '';
 
-  const locality = geo.locality || place.locality;
+  const city = tags['addr:city'] || manual.city || geo.city || place.city || '';
+  const locality = geo.locality || place.locality || city;
   const generatedName = locality ? `${brand || 'Station'} ${locality}` : '';
+
+  // "Vito" tout court → "Vito Saint-Gilles-les-Hauts"
+  const genericBrand = tags.name ? genericBrandName(tags.name) : null;
+  const osmName = genericBrand
+    ? (locality ? `${genericBrand} ${locality}` : genericBrand)
+    : tags.name;
 
   const fuels = {};
   for (const [fuel, tag] of Object.entries(FUEL_TAGS)) {
@@ -277,17 +325,17 @@ function convertStation(element, manualNames, geocodeCache) {
     fuels.SP95 = 1;
   }
 
-  const name = tags.name || manual.name || generatedName || brand || 'Station sans nom';
+  const name = manual.name || osmName || generatedName || brand || 'Station sans nom';
 
   return {
     stationId,
     name,
     // Nom construit automatiquement (et donc à rendre unique si besoin)
-    nameGenerated: !tags.name && !manual.name && !!generatedName,
+    nameGenerated: !manual.name && (!tags.name || !!genericBrand),
     brand,
     address: osmAddress || manual.address || geo.address || place.address || '',
     postalCode: tags['addr:postcode'] || manual.postalCode || geo.postalCode || place.postalCode || '',
-    city: tags['addr:city'] || manual.city || geo.city || place.city || '',
+    city,
     latitude,
     longitude,
     fuels,
@@ -299,16 +347,36 @@ function convertStation(element, manualNames, geocodeCache) {
   };
 }
 
-// Deux stations avec le même nom généré → "Nom", "Nom (2)", ...
+// Deux stations avec le même nom → on ajoute la commune si elle les distingue,
+// sinon un numéro : "Vito Saint-Pierre", "Vito Saint-Pierre (2)"...
 function makeNamesUnique(stations) {
-  const seen = new Map();
+  const groups = new Map();
   for (const station of stations) {
-    if (!station.nameGenerated) continue;
-    const count = (seen.get(station.name) || 0) + 1;
-    seen.set(station.name, count);
-    if (count > 1) {
-      station.name = `${station.name} (${count})`;
+    const key = normalize(station.name);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(station);
+  }
+
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+
+    // 1) La commune suffit-elle à les distinguer ?
+    const cities = group.map(s => s.city || '');
+    const citiesUnique = new Set(cities).size === group.length && cities.every(Boolean);
+    const alreadyHasCity = group.every(s => normalize(s.name).includes(normalize(s.city)));
+    if (citiesUnique && !alreadyHasCity) {
+      group.forEach(s => {
+        s.name = `${s.name} (${s.city})`;
+      });
+      continue;
     }
+
+    // 2) Sinon, numérotation dans l'ordre (stable d'un import à l'autre)
+    group
+      .sort((a, b) => a.stationId.localeCompare(b.stationId))
+      .forEach((s, index) => {
+        if (index > 0) s.name = `${s.name} (${index + 1})`;
+      });
   }
 }
 

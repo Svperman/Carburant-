@@ -263,11 +263,29 @@
     "city": "Saint-Denis",
     "postalCode": "97490"
   },
+  "osm_node_13909912673": {
+    "address": "Rue Waldeck Rochet",
+    "locality": "Bœuf Mort",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_node_13984000017": {
+    "address": "Rue Amiral Decaen",
+    "locality": "Le Butor",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
   "osm_node_1398569005": {
     "address": "Rue du Commerce",
     "locality": "Entre-Deux",
     "city": "Entre-Deux",
     "postalCode": "97414"
+  },
+  "osm_node_14125721153": {
+    "address": "Boulevard Jean Jaurès",
+    "locality": "La Source",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
   },
   "osm_node_1505986898": {
     "address": "Rue du Général Lambert",
