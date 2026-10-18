@@ -295,7 +295,7 @@ function convertStation(element, manualNames, geocodeCache) {
   const manual = manualNames[stationId] || {};
   const geo = geocodeCache[stationId] || {};
   const place = PLACES[stationId] || {};
-  const brand = canonicalBrand(tags.brand || tags.operator || '');
+  const brand = canonicalBrand(manual.brand || tags.brand || tags.operator || '');
 
   const street = tags['addr:street'] || '';
   const houseNumber = tags['addr:housenumber'] || '';

@@ -48,8 +48,8 @@
     "postalCode": "97460"
   },
   "osm_node_10213480468": {
-    "name": "Vito Le Portail",
-    "address": "",
+    "name": "Vito ZAC Portail",
+    "address": "ZAC du Portail",
     "city": "Saint-Leu",
     "postalCode": "97424"
   },
@@ -90,8 +90,9 @@
     "postalCode": "97441"
   },
   "osm_way_75851035": {
-    "name": "Station Secteur Rio (2)",
-    "address": "",
+    "name": "Engen La Cocoteraie",
+    "brand": "Engen",
+    "address": "Zone de la Cocoteraie",
     "city": "Saint-André",
     "postalCode": "97440"
   },
@@ -112,5 +113,12 @@
     "address": "Route du Littoral",
     "city": "La Possession",
     "postalCode": "97419"
+  },
+  "osm_node_429777022": {
+    "name": "Engen Oasis",
+    "address": "Angle rue du Général de Gaulle et av. du 20 Décembre 1848",
+    "city": "Le Port",
+    "postalCode": "97420",
+    "brand": "Engen"
   }
 }
