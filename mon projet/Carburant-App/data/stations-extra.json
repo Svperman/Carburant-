@@ -1,0 +1,125 @@
+{
+  "description": "Stations absentes d'OpenStreetMap, relevées sur Google Maps (octobre 2026)",
+  "stations": [
+    {
+      "id": "google_engen-four-a-chaux",
+      "name": "Engen Four à Chaux",
+      "brand": "Engen",
+      "address": "4 Rue Du Four à Chaux",
+      "city": "Saint-Denis",
+      "postalCode": "97400",
+      "latitude": -20.8740848,
+      "longitude": 55.4488349
+    },
+    {
+      "id": "google_ola-energy-la-cressonniere",
+      "name": "Ola Energy la Cressonniere",
+      "brand": "Ola Energy",
+      "address": "110 Rue des Longanis, RN2",
+      "city": "Saint-André",
+      "postalCode": "97440",
+      "latitude": -20.970212,
+      "longitude": 55.655938
+    },
+    {
+      "id": "google_totalenergies-ravine-des-cabris",
+      "name": "TotalEnergies Ravine des Cabris",
+      "brand": "TotalEnergies",
+      "address": "26 Rue Pasteur CD28",
+      "city": "Saint-Pierre",
+      "postalCode": "97432",
+      "latitude": -21.282426,
+      "longitude": 55.473549
+    },
+    {
+      "id": "google_ola-energy-ravine-des-cabris",
+      "name": "Ola Energy Ravine des Cabris",
+      "brand": "Ola Energy",
+      "address": "14 Rue du Père Maître",
+      "city": "Saint-Pierre",
+      "postalCode": "97410",
+      "latitude": -21.283539,
+      "longitude": 55.465895
+    },
+    {
+      "id": "google_ola-energy-montvert",
+      "name": "Ola Energy MontVert",
+      "brand": "Ola Energy",
+      "address": "33 Rte Hubert Delisle",
+      "city": "Saint-Pierre",
+      "postalCode": "97410",
+      "latitude": -21.3183064,
+      "longitude": 55.5478571
+    },
+    {
+      "id": "google_totalenergies-tampon-18",
+      "name": "TotalEnergies Tampon 18",
+      "brand": "TotalEnergies",
+      "address": "60 Rue Pierre Rivals",
+      "city": "Le Tampon",
+      "postalCode": "97418",
+      "latitude": -21.2379999,
+      "longitude": 55.5355212
+    },
+    {
+      "id": "google_totalenergies-bois-d-olives",
+      "name": "TotalEnergies Bois d'Olives",
+      "brand": "TotalEnergies",
+      "address": "424 All. des Bois Noirs",
+      "city": "Saint-Pierre",
+      "postalCode": "97432",
+      "latitude": -21.283063,
+      "longitude": 55.463378
+    },
+    {
+      "id": "google_totalenergies-la-saline",
+      "name": "TotalEnergies La Saline",
+      "brand": "TotalEnergies",
+      "address": "212 Rue Jean Albany",
+      "city": "Saint-Paul",
+      "postalCode": "97422",
+      "latitude": -21.0814129,
+      "longitude": 55.270691799999994
+    },
+    {
+      "id": "google_station-elisabeth",
+      "name": "Station Elisabeth",
+      "brand": "",
+      "address": "30 Rue Berthier",
+      "city": "Le Port",
+      "postalCode": "97420",
+      "latitude": -20.9414108,
+      "longitude": 55.282819599999996
+    },
+    {
+      "id": "google_totalenergies-ste-anne",
+      "name": "TotalEnergies Ste Anne",
+      "brand": "TotalEnergies",
+      "address": "106 Route Nationale 2",
+      "city": "Saint-Benoît",
+      "postalCode": "97437",
+      "latitude": -21.0767512,
+      "longitude": 55.7417028
+    },
+    {
+      "id": "google_totalenergies-grande-montee",
+      "name": "TotalEnergies Grande Montée",
+      "brand": "TotalEnergies",
+      "address": "17 Rue de la Grande Montée",
+      "city": "Sainte-Marie",
+      "postalCode": "97438",
+      "latitude": -20.913991,
+      "longitude": 55.5175327
+    },
+    {
+      "id": "google_engen-champ-borne",
+      "name": "Engen Champ Borne",
+      "brand": "Engen",
+      "address": "1060 Rue de Cambuston",
+      "city": "Saint-André",
+      "postalCode": "97440",
+      "latitude": -20.9332379,
+      "longitude": 55.6520812
+    }
+  ]
+}

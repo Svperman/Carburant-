@@ -24,6 +24,10 @@ const MANUAL_NAMES_FILE = path.join(DATA_DIR, 'station-names.json');
 // Rue / commune de chaque station, retrouvées une fois pour toutes
 // (scripts/geocode-stations.js) et enregistrées dans le dépôt
 const PLACES_FILE = path.join(DATA_DIR, 'station-places.json');
+// Nom commercial et adresse vérifiés sur Google Maps (prioritaires sur OSM)
+const GOOGLE_FILE = path.join(DATA_DIR, 'station-google.json');
+// Stations absentes d'OpenStreetMap, ajoutées à la main
+const EXTRA_FILE = path.join(DATA_DIR, 'stations-extra.json');
 
 // Serveurs Overpass gratuits, essayés dans l'ordre (souvent surchargés)
 const OVERPASS_URLS = [
@@ -244,7 +248,15 @@ function fuelValue(tags, tagName) {
   return null;
 }
 
+function distanceMeters(lat1, lon1, lat2, lon2) {
+  const toRad = deg => (deg * Math.PI) / 180;
+  const x = toRad(lon2 - lon1) * Math.cos(toRad((lat1 + lat2) / 2));
+  const y = toRad(lat2 - lat1);
+  return 6371000 * Math.hypot(x, y);
+}
+
 let PLACES = {};
+let GOOGLE = {};
 
 // Orthographe unique des marques (OSM contient "TOTAL", "Total Energies", "ViTO"...)
 const BRAND_ALIASES = {
@@ -293,9 +305,12 @@ function convertStation(element, manualNames, geocodeCache) {
   const { latitude, longitude } = getCoordinates(element);
 
   const manual = manualNames[stationId] || {};
+  const google = GOOGLE[stationId] || {};
   const geo = geocodeCache[stationId] || {};
   const place = PLACES[stationId] || {};
-  const brand = canonicalBrand(manual.brand || tags.brand || tags.operator || '');
+  // La marque affichée sur Google (ex : une ancienne Elf devenue Vito) prime
+  const googleBrand = Object.values(BRAND_ALIASES).find(b => (google.name || '').startsWith(b + ' '));
+  const brand = canonicalBrand(manual.brand || googleBrand || tags.brand || tags.operator || '');
 
   const street = tags['addr:street'] || '';
   const houseNumber = tags['addr:housenumber'] || '';
@@ -303,7 +318,7 @@ function convertStation(element, manualNames, geocodeCache) {
     ? `${houseNumber} ${street}`
     : street || tags.address || '';
 
-  const city = tags['addr:city'] || manual.city || geo.city || place.city || '';
+  const city = manual.city || google.city || tags['addr:city'] || geo.city || place.city || '';
   const locality = geo.locality || place.locality || city;
   const generatedName = locality ? `${brand || 'Station'} ${locality}` : '';
 
@@ -325,16 +340,16 @@ function convertStation(element, manualNames, geocodeCache) {
     fuels.SP95 = 1;
   }
 
-  const name = manual.name || osmName || generatedName || brand || 'Station sans nom';
+  const name = manual.name || google.name || osmName || generatedName || brand || 'Station sans nom';
 
   return {
     stationId,
     name,
     // Nom construit automatiquement (et donc à rendre unique si besoin)
-    nameGenerated: !manual.name && (!tags.name || !!genericBrand),
+    nameGenerated: !manual.name && !google.name && (!tags.name || !!genericBrand),
     brand,
-    address: osmAddress || manual.address || geo.address || place.address || '',
-    postalCode: tags['addr:postcode'] || manual.postalCode || geo.postalCode || place.postalCode || '',
+    address: manual.address || google.address || osmAddress || geo.address || place.address || '',
+    postalCode: manual.postalCode || google.postalCode || tags['addr:postcode'] || geo.postalCode || place.postalCode || '',
     city,
     latitude,
     longitude,
@@ -409,11 +424,39 @@ async function syncStations(db, { online = true } = {}) {
 
     const manualNames = readJson(MANUAL_NAMES_FILE, {});
     PLACES = readJson(PLACES_FILE, {});
+    GOOGLE = readJson(GOOGLE_FILE, {});
     const { cache, added } = await geocodeUnnamed(fuelElements, manualNames, { online });
 
     const stations = fuelElements
       .map(element => convertStation(element, manualNames, cache))
       .filter(station => station.latitude !== null);
+
+    // Stations supplémentaires (relevées sur Google Maps) :
+    // ajoutées seulement si aucune station OSM n'est à moins de 150 m
+    for (const extra of readJson(EXTRA_FILE, {}).stations || []) {
+      const alreadyThere = stations.some(
+        s => distanceMeters(s.latitude, s.longitude, extra.latitude, extra.longitude) < 150
+      );
+      if (alreadyThere) continue;
+
+      stations.push({
+        stationId: extra.id,
+        name: extra.name,
+        brand: canonicalBrand(extra.brand || ''),
+        address: extra.address || '',
+        postalCode: extra.postalCode || '',
+        city: extra.city || '',
+        latitude: extra.latitude,
+        longitude: extra.longitude,
+        // Carburants inconnus : les deux carburants plafonnés par défaut
+        fuels: { Gazole: 1, SP95: 1, SP98: null, E10: null, GPL: null },
+        fuelsEstimated: true,
+        openingHours: '',
+        source: 'Google Maps',
+        sourceId: extra.id,
+        lastUpdate: new Date().toISOString(),
+      });
+    }
 
     makeNamesUnique(stations);
 

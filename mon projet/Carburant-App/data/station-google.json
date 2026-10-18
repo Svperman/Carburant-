@@ -1,0 +1,769 @@
+{
+  "osm_node_10213480452": {
+    "name": "Ola Energy Saint-Benoit",
+    "address": "35 Rue Georges Pompidou",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480454": {
+    "name": "TotalEnergies Saint-Benoît",
+    "address": "14 Avenue Jean Jaurès",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480455": {
+    "name": "Vito RN2 Saint Benoît",
+    "address": "N2",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480456": {
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_10213480457": {
+    "name": "Vito Sainte Rose",
+    "address": "194 Route Nationale 2",
+    "city": "Sainte-Rose",
+    "postalCode": "97439"
+  },
+  "osm_node_10213480459": {
+    "name": "Vito Plaine des Palmistes",
+    "address": "491 Rue de la République",
+    "city": "La Plaine-des-Palmistes",
+    "postalCode": "97431"
+  },
+  "osm_node_10213480460": {
+    "city": "Cilaos",
+    "postalCode": "97413"
+  },
+  "osm_node_10213480461": {
+    "name": "Vito Savanna Chane-Chu",
+    "address": "18 Rte de Savanna",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_10213480462": {
+    "name": "Vito Saint Paul",
+    "address": "330 Rue Saint-Louis",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_10213480463": {
+    "name": "TotalEnergies Saint-Paul Centre ville",
+    "address": "66 Chau. Royale",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_10213480464": {
+    "name": "TotalEnergies Théâtre",
+    "address": "27 Rte du Théâtre",
+    "city": "Saint-Paul",
+    "postalCode": "97434"
+  },
+  "osm_node_10213480466": {
+    "name": "Vito Saint Gilles 2",
+    "address": "205 Rue du Général de Gaulle",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_10213480467": {
+    "name": "Vito N1A Saint Gilles les Bains",
+    "address": "N1A",
+    "city": "Saint-Gilles-les-Bains",
+    "postalCode": "97434"
+  },
+  "osm_node_10213480468": {
+    "name": "Vito ZAC Portail",
+    "address": "ZAC du Portail",
+    "city": "Saint-Leu",
+    "postalCode": "97436"
+  },
+  "osm_node_10213480469": {
+    "name": "Engen Avirons",
+    "address": "82 Avenue Gal. de Gaulle",
+    "city": "Les Avirons",
+    "postalCode": "97425"
+  },
+  "osm_node_10213480470": {
+    "name": "Vito Etang Salé",
+    "address": "62 Av. Raymond Barre",
+    "city": "L'Étang-Salé",
+    "postalCode": "97427"
+  },
+  "osm_node_10213480471": {
+    "name": "Vito le Gol",
+    "address": "1 N1C",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_10213480474": {
+    "name": "Engen Ravine Blanche",
+    "address": "235 Rue Marius et Ary Leblond",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_10213480476": {
+    "name": "Ola Energy Terre Sainte",
+    "address": "125 Av. du Président Mitterrand",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_10213480477": {
+    "name": "Vito RN2 Saint Pierre",
+    "address": "RN2",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_10213480478": {
+    "name": "Engen Saint-Joseph",
+    "address": "429 rue Raphaël Babet",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_node_10214303949": {
+    "address": "200 route de l'Eperon",
+    "city": "Saint-Paul",
+    "postalCode": "97435"
+  },
+  "osm_node_10214303950": {
+    "address": "16 Rue du Dr Henri Roussel",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_10214303951": {
+    "name": "Vito Vincendo",
+    "address": "87 Rue Marcel Pagnol",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_node_10214303952": {
+    "name": "Vito Sainte-Suzanne",
+    "address": "3 Avenue Pierre Mendès France",
+    "city": "Sainte-Suzanne",
+    "postalCode": "97441"
+  },
+  "osm_node_10214303953": {
+    "name": "TotalEnergies Ste Suzanne",
+    "address": "144 Avenue Pierre Mendès France",
+    "city": "Sainte-Suzanne",
+    "postalCode": "97441"
+  },
+  "osm_node_10214303954": {
+    "name": "Vito Quartier Francais",
+    "address": "18 Rue Georges Marchais",
+    "city": "Sainte-Suzanne",
+    "postalCode": "97441"
+  },
+  "osm_node_10214303955": {
+    "name": "TotalEnergies Cambuston",
+    "address": "112 Rue de Cambuston",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_10214303956": {
+    "name": "Ola Energy Saint-André",
+    "address": "873 Av. Île-de-France",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_1063376215": {
+    "name": "Ola Energy Piton Saint-Leu",
+    "address": "13 Rue Adrien Lagourgue",
+    "city": "Saint-Leu",
+    "postalCode": "97424"
+  },
+  "osm_node_10861970705": {
+    "name": "Engen 3 Chemins",
+    "address": "1 bis Rue Frederic Payet",
+    "city": "Saint-Paul",
+    "postalCode": "97411"
+  },
+  "osm_node_11401089844": {
+    "address": "RN3 la Confiance",
+    "city": "Saint-Benoît",
+    "postalCode": "97470"
+  },
+  "osm_node_1142286268": {
+    "name": "Ola Energy Plateau Caillou",
+    "address": "CD 6",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_11621962507": {
+    "name": "Vito Trois Bassins",
+    "address": "6 D6",
+    "city": "Les Trois-Bassins",
+    "postalCode": "97426"
+  },
+  "osm_node_1279170965": {
+    "name": "Vito Saint Joseph",
+    "address": "313 Rue Raphaël Babet",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_node_12854617143": {
+    "name": "TotalEnergies La Marine",
+    "address": "4 Rue des Pêcheurs",
+    "city": "Sainte-Suzanne",
+    "postalCode": "97441"
+  },
+  "osm_node_12862730750": {
+    "name": "Vito La Bretagne",
+    "address": "95 Rte Gabriel Macé",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_12909217169": {
+    "name": "Ola Energy Sainte-Suzanne",
+    "address": "Route nationale 2",
+    "city": "Sainte-Suzanne",
+    "postalCode": "97441"
+  },
+  "osm_node_13278211630": {
+    "address": "36 Bd du Chaudron",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_13633322318": {
+    "name": "Engen Station Mountain",
+    "address": "62-74 Route des Bougainvilliers",
+    "city": "Saint-Denis",
+    "postalCode": "97417"
+  },
+  "osm_node_13652351933": {
+    "name": "Ola Energy Sainte-Clotilde",
+    "address": "70 Av. Maréchal de Lattre de Tassigny",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_13694525594": {
+    "name": "Vito Moufia",
+    "address": "36 Av. Marcel Hoarau",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_13694525595": {
+    "name": "TotalEnergies Trinité",
+    "address": "18 Bd Notre Dame De La Trinité",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_13694554216": {
+    "name": "TotalEnergies Clinique",
+    "address": "79 Rue De La Clinique",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_13909912673": {
+    "name": "Ola Energy La Possession",
+    "address": "16 Rue Waldeck Rochet",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_node_13984000017": {
+    "name": "Vito Saint Denis centre",
+    "address": "102 Rue du Général de Gaulle",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_1398569005": {
+    "address": "Rue du Commerce",
+    "city": "Entre-Deux",
+    "postalCode": "97414"
+  },
+  "osm_node_14096114282": {
+    "address": "36 Rue de la République",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_14125721153": {
+    "name": "Vito La Source",
+    "address": "32 Bd Jean Jaurès",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_1505986887": {
+    "name": "Vito Saint Leu",
+    "address": "86 Rue du Général Lambert",
+    "city": "Saint-Leu",
+    "postalCode": "97436"
+  },
+  "osm_node_1505986888": {
+    "name": "TotalEnergies Saint-Leu",
+    "address": "323 Rue du Général Lambert",
+    "city": "Saint-Leu",
+    "postalCode": "97436"
+  },
+  "osm_node_1824597881": {
+    "address": "Chem. Souprayen",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_node_1916800572": {
+    "name": "TotalEnergies Rivière Saint-Louis",
+    "address": "60 Rue Pente Nicole",
+    "city": "Saint-Louis",
+    "postalCode": "97451"
+  },
+  "osm_node_1917517125": {
+    "name": "Vito Saint Louis Ville",
+    "address": "3 N1C",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_2184780606": {
+    "address": "Route des Tamarins",
+    "city": "L'Étang-Salé",
+    "postalCode": "97427"
+  },
+  "osm_node_2378429998": {
+    "name": "TotalEnergies Bras Panon",
+    "address": "65 Route Nationale 2",
+    "city": "Bras-Panon",
+    "postalCode": "97412"
+  },
+  "osm_node_2378435272": {
+    "address": "RN2 4 voies Paniandy",
+    "city": "Bras-Panon",
+    "postalCode": "97412"
+  },
+  "osm_node_2459242460": {
+    "name": "Vito Plaines Des Cafres",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_381902759": {
+    "name": "Ola Energy Finette",
+    "address": "93 Rue Stanislas Gimart",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_3827924257": {
+    "name": "TotalEnergies ZAC 2000",
+    "address": "22 Rue Claude Chappe 22 Zac, 2000",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_node_4002014901": {
+    "address": "145 Rte de l'Entre-Deux",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4011271248": {
+    "name": "TotalEnergies Rivière des Galets",
+    "address": "Rue Mahatma Gandhi, 1 Av. Jacques Prévert",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_node_4036260351": {
+    "name": "TotalEnergies 3 Mares",
+    "address": "397 Rue Hubert Delisle",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_4036260352": {
+    "name": "Vito Trois Mares",
+    "address": "D3",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_4038104718": {
+    "name": "TotalEnergies Palissade",
+    "address": "49 Rue des Bois de Couleur",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_4133796594": {
+    "name": "Engen Grande Montée",
+    "address": "45 Rue Desbassyns",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_4157893764": {
+    "name": "Ola Energy Tampon 11ème",
+    "address": "189 rue Marius et Ary Leblond",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_4160664358": {
+    "name": "Ola Energy Mon Caprice",
+    "address": "270 RN3 - Montée du Tampon",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4174577638": {
+    "name": "Vito Caverne Saint Paul",
+    "address": "Chau. Royale",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_node_4294610292": {
+    "name": "TotalEnergies Le Butor",
+    "address": "12 Rue Léopold Rambaud",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_4296326892": {
+    "name": "Ola Energy Rivière Saint-Louis",
+    "address": "58 Route de Cilaos",
+    "city": "Saint-Louis",
+    "postalCode": "97421"
+  },
+  "osm_node_429777022": {
+    "name": "Engen Oasis",
+    "address": "Angle rue du Général de Gaulle et av. du 20 Décembre 1848",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_node_4314193289": {
+    "address": "156 N1C",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_4376797548": {
+    "name": "Ola Energy Pierrefonds",
+    "address": "ZAC Mon Repos, 2 bis RN1",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4376812489": {
+    "name": "Ola Energy Petite-Île",
+    "address": "64 rue Augustin Mézino (RN2)",
+    "city": "Petite-Île",
+    "postalCode": "97429"
+  },
+  "osm_node_4397402580": {
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4397402581": {
+    "name": "Vito Les Casernes Saint Pierre",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4524959012": {
+    "name": "Engen Ligne Paradis",
+    "address": "73 Route de la Ligne Paradis",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_4588499328": {
+    "name": "Engen Beauséjour",
+    "address": "801 Rue Ylang Ylang",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_4640196489": {
+    "name": "TotalEnergies Moufia",
+    "address": "25 Rte du Moufia",
+    "city": "Sainte-Clotilde",
+    "postalCode": "97490"
+  },
+  "osm_node_4689219990": {
+    "name": "Ola Energy Tamarins",
+    "address": "Aire Saline Aval - PK10 + 500, Rte des Tamarins",
+    "city": "Saint-Paul",
+    "postalCode": "97422"
+  },
+  "osm_node_4696519694": {
+    "name": "TotalEnergies Les Tamarins",
+    "address": "Rte des Tamarins",
+    "city": "Saint-Paul",
+    "postalCode": "97422"
+  },
+  "osm_node_4753431287": {
+    "name": "TotalEnergies Saint Philippe",
+    "address": "54 Rue Leconte de Lisle",
+    "city": "Saint-Philippe",
+    "postalCode": "97442"
+  },
+  "osm_node_4764500571": {
+    "address": "Chem. Ligne des Bambous CD28",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_477307220": {
+    "name": "Vito Technopole",
+    "address": "1 Rue de la Solidarité",
+    "city": "Sainte-Clotilde",
+    "postalCode": "97490"
+  },
+  "osm_node_479720333": {
+    "name": "TotalEnergies Providence",
+    "address": "29 Bd de la Providence",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_493442003": {
+    "name": "Engen Bourg Murat Rdv",
+    "address": "172-184 Rue Alfred Lacroix",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_4983301514": {
+    "name": "Ola Energy Tampon 9ème",
+    "address": "26 rue Marius et Ary Leblond",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_506305285": {
+    "name": "Ola Energy Salazie",
+    "address": "51 Rue Georges Pompidou",
+    "city": "Salazie",
+    "postalCode": "97433"
+  },
+  "osm_node_5155611469": {
+    "address": "RN1, Chem. de l'Hermitage",
+    "city": "Saint-Paul",
+    "postalCode": "97434"
+  },
+  "osm_node_5260565623": {
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_node_5275852271": {
+    "name": "Ola Energy Nice",
+    "address": "52 Rue de Nice",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_node_5336249573": {
+    "name": "Ola Energy Moufia",
+    "address": "1 rue Roger Guichard Le Moufia",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_6239365385": {
+    "name": "TotalEnergies La Chatoire",
+    "address": "2 Av. de l'Europe",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_node_6330277414": {
+    "name": "TotalEnergies Les Cafés",
+    "address": "N2, Pont de la Ravine des Chèvres",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_6776319439": {
+    "name": "Ola Energy La Montagne",
+    "address": "24 bis rue des Eucalyptus",
+    "city": "Saint-Denis",
+    "postalCode": "97417"
+  },
+  "osm_node_7217723827": {
+    "name": "Vito La Convenance Sainte Marie",
+    "address": "N2",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_node_7218013724": {
+    "name": "Vito RN2 Saint André",
+    "address": "RN2",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_7218390800": {
+    "name": "TotalEnergies Pierrefonds",
+    "address": "17 RN1",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_node_7590111085": {
+    "name": "Vito La Chaloupe Saint Leu",
+    "address": "169 Rue Alexandre Begue",
+    "city": "Saint-Leu",
+    "postalCode": "97436"
+  },
+  "osm_node_811867030": {
+    "name": "Ola Energy Saint-Joseph",
+    "address": "55 Rue Raphaël Babet",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_node_8498257624": {
+    "name": "Vito Tournant Vidot",
+    "address": "1548 Av. du Bourbon",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_node_8932389517": {
+    "name": "TotalEnergies Le Gol",
+    "address": "4 Avenue du Docteur Raymond Vergès",
+    "city": "Saint-Louis",
+    "postalCode": "97450"
+  },
+  "osm_node_9231750312": {
+    "address": "54 Rue Nelson Mandela",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_node_9462794121": {
+    "name": "TotalEnergies Boulevard Sud",
+    "address": "2 Rue de la Guadeloupe",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_node_9990503917": {
+    "address": "107 Chau. Royale",
+    "city": "Saint-Paul",
+    "postalCode": "97460"
+  },
+  "osm_way_1231633706": {
+    "name": "Vito Chan Woa",
+    "address": "Rue Joseph Suacot",
+    "city": "Petite-Île",
+    "postalCode": "97429"
+  },
+  "osm_way_1234008379": {
+    "name": "TotalEnergies Les Terrass",
+    "address": "6 Rue Achille Malet",
+    "city": "Saint-Joseph",
+    "postalCode": "97480"
+  },
+  "osm_way_130591896": {
+    "name": "Engen Tampon Centre Ville",
+    "address": "47 Rue Vallon Hoarau",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_way_131435565": {
+    "name": "TotalEnergies ZAC Bank",
+    "address": "119 Rue Luc Lorion",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_way_146876015": {
+    "name": "TotalEnergies Saint Gilles les Hauts",
+    "address": "27 Rue Joseph Hubert",
+    "city": "Saint-Paul",
+    "postalCode": "97435"
+  },
+  "osm_way_146929475": {
+    "address": "53 Rue du Bois de Nèfles",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_146937076": {
+    "name": "Ola Energy Doret",
+    "address": "10 Bd Doret",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_146953257": {
+    "name": "TotalEnergies Bd Doret",
+    "address": "16 Bd Doret",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_147349651": {
+    "name": "Engen Chaudron",
+    "address": "11 Rue Roger Payet",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_way_147353046": {
+    "name": "Ola Energy Deux Canons",
+    "address": "43 bis Rue Léopold Rambaud",
+    "city": "Sainte-Clotilde",
+    "postalCode": "97490"
+  },
+  "osm_way_147355492": {
+    "name": "Vito ZAC Finette",
+    "address": "Bd Jean Jaurès",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_147655096": {
+    "name": "Vito Station Service Riviere Des Pluies",
+    "address": "46 Rue Roger Payet",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_way_147661039": {
+    "name": "Vito Duparc Sainte Marie",
+    "city": "Sainte-Marie",
+    "postalCode": "97438"
+  },
+  "osm_way_147807188": {
+    "name": "Vito du 14ème",
+    "address": "161-167 Rue Georges Pompidou",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_way_147828570": {
+    "name": "TotalEnergies Piscine",
+    "address": "82 Rue Charles Baudelaire",
+    "city": "Le Tampon",
+    "postalCode": "97430"
+  },
+  "osm_way_147899043": {
+    "name": "Vito Possession",
+    "address": "31 Rue Youri Gagarine",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_way_168797921": {
+    "name": "Engen Guillaume",
+    "address": "170 Rue Louise et Jouan Ex Desbassyns (Rd 7)",
+    "city": "Saint-Paul",
+    "postalCode": "97423"
+  },
+  "osm_way_379496591": {
+    "name": "Shell Jean David",
+    "address": "8 Av. de la Compagnie de Indes",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_way_437907497": {
+    "name": "TotalEnergies Joli Moulin",
+    "address": "5f Avenue de la Palestine, 5f Zac Moulin Joli",
+    "city": "La Possession",
+    "postalCode": "97419"
+  },
+  "osm_way_508262948": {
+    "name": "TotalEnergies Lacaussade",
+    "address": "41 Boulevard Lacaussade",
+    "city": "Saint-Denis",
+    "postalCode": "97400"
+  },
+  "osm_way_508268185": {
+    "name": "Vito Sainte Clotilde",
+    "address": "74 Rue Léopold Rambaud",
+    "city": "Saint-Denis",
+    "postalCode": "97490"
+  },
+  "osm_way_65397132": {
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_way_65397171": {
+    "address": "16 Av. Rico Carpaye",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_way_67683339": {
+    "name": "Vito Pierrefonds",
+    "address": "RN1",
+    "city": "Saint-Pierre",
+    "postalCode": "97410"
+  },
+  "osm_way_739186119": {
+    "name": "TotalEnergies Zup Le Port",
+    "address": "47 Av. Raymond Mondon",
+    "city": "Le Port",
+    "postalCode": "97420"
+  },
+  "osm_way_75851035": {
+    "address": "1002 Zone de la Cocoteraie",
+    "city": "Saint-André",
+    "postalCode": "97440"
+  },
+  "osm_way_77768662": {
+    "name": "TotalEnergies La Plaine",
+    "address": "10 Rue Etienne Regnault",
+    "city": "Saint-Paul",
+    "postalCode": "97411"
+  }
+}
