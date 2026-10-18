@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { FuelPrices, Station } from '@/types/carburant';
 import { formatPrice } from '@/utils/format';
 
+import { OpenStatus } from './opening-hours';
 import { C } from './shared-styles';
 
 type Props = {
@@ -34,6 +35,10 @@ export function StationCallout({ station, prices, showDistance }: Props) {
       {!!station.brand && <Text style={styles.text}>{station.brand}</Text>}
       {!!station.address && <Text style={styles.text}>{station.address}</Text>}
       {!!station.city && <Text style={styles.text}>{station.city}</Text>}
+
+      <View style={styles.statusLine}>
+        <OpenStatus openingHours={station.opening_hours} size="small" />
+      </View>
 
       <Text style={styles.subtitle}>Carburants disponibles</Text>
       <Text style={styles.text}>
@@ -99,6 +104,10 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     color: C.dark,
+  },
+
+  statusLine: {
+    marginTop: 4,
   },
 
   subtitle: {

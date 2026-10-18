@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import type { Station } from '@/types/carburant';
 import { openDirections } from '@/utils/geo';
 
+import { OpenStatus, useNow, WeekHoursTable } from './opening-hours';
 import { C } from './shared-styles';
 
 type Props = {
@@ -19,6 +20,8 @@ export function SelectedStationCard({
   onToggleFavorite,
   onClose,
 }: Props) {
+  const now = useNow();
+
   return (
     <View style={styles.card}>
       <View style={styles.header}>
@@ -32,6 +35,11 @@ export function SelectedStationCard({
         <TouchableOpacity onPress={onClose} hitSlop={10}>
           <Text style={styles.close}>×</Text>
         </TouchableOpacity>
+      </View>
+
+      <View style={styles.hours}>
+        <OpenStatus openingHours={station.opening_hours} now={now} />
+        <WeekHoursTable openingHours={station.opening_hours} />
       </View>
 
       <TouchableOpacity style={styles.favoriteButton} onPress={onToggleFavorite}>
@@ -88,6 +96,13 @@ const styles = StyleSheet.create({
     fontSize: 28,
     color: C.subtle,
     paddingLeft: 12,
+  },
+
+  hours: {
+    backgroundColor: C.background,
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 10,
   },
 
   favoriteButton: {

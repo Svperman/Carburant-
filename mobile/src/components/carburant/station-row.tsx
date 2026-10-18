@@ -1,15 +1,17 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import type { Station } from '@/types/carburant';
 import { openDirections } from '@/utils/geo';
 
+import { OpenStatus, WeekHoursTable } from './opening-hours';
 import { C } from './shared-styles';
 
 type Props = {
   station: Station;
   isFavorite: boolean;
   onToggleFavorite: (stationId: string) => void;
+  now: Date;
 };
 
 const FUEL_LABELS: { key: keyof Station; label: string }[] = [
@@ -21,14 +23,20 @@ const FUEL_LABELS: { key: keyof Station; label: string }[] = [
 ];
 
 // Une ligne de la liste des stations
-function StationRowBase({ station, isFavorite, onToggleFavorite }: Props) {
+function StationRowBase({ station, isFavorite, onToggleFavorite, now }: Props) {
+  const [showHours, setShowHours] = useState(false);
   const fuels = FUEL_LABELS.filter(f => station[f.key] === 1);
   const place = [station.address, station.city].filter(Boolean).join(', ');
 
   return (
     <View style={styles.row}>
       <View style={styles.top}>
-        <View style={styles.info}>
+        <TouchableOpacity
+          style={styles.info}
+          onPress={() => setShowHours(v => !v)}
+          disabled={!station.opening_hours}
+          accessibilityLabel="Afficher les horaires"
+        >
           <Text style={styles.name} numberOfLines={1}>
             {station.name || 'Station-service'}
           </Text>
@@ -37,7 +45,13 @@ function StationRowBase({ station, isFavorite, onToggleFavorite }: Props) {
               {place}
             </Text>
           )}
-        </View>
+          <View style={styles.status}>
+            <OpenStatus openingHours={station.opening_hours} now={now} size="small" />
+            {!!station.opening_hours && (
+              <Text style={styles.hoursToggle}>{showHours ? 'Masquer' : 'Horaires'}</Text>
+            )}
+          </View>
+        </TouchableOpacity>
 
         {station.distance !== undefined && (
           <Text style={styles.distance}>{station.distance.toFixed(1).replace('.', ',')} km</Text>
@@ -53,6 +67,8 @@ function StationRowBase({ station, isFavorite, onToggleFavorite }: Props) {
           </Text>
         </TouchableOpacity>
       </View>
+
+      {showHours && <WeekHoursTable openingHours={station.opening_hours} />}
 
       <View style={styles.bottom}>
         <View style={styles.fuels}>
@@ -105,6 +121,20 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: C.muted,
     marginTop: 2,
+  },
+
+  status: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 5,
+  },
+
+  hoursToggle: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: C.text,
+    textDecorationLine: 'underline',
   },
 
   distance: {

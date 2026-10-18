@@ -44,6 +44,8 @@ export type Station = {
   gpl?: number | null;
   // 1 = carburants non renseignés, Gazole + SP95 mis par défaut
   fuels_estimated?: number | null;
+  // Horaires de la semaine (texte JSON, voir utils/hours.ts)
+  opening_hours?: string | null;
   // Ajoutée côté appli en mode "autour de moi"
   distance?: number;
 };

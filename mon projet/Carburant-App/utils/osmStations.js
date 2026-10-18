@@ -28,6 +28,8 @@ const PLACES_FILE = path.join(DATA_DIR, 'station-places.json');
 const GOOGLE_FILE = path.join(DATA_DIR, 'station-google.json');
 // Stations absentes d'OpenStreetMap, ajoutées à la main
 const EXTRA_FILE = path.join(DATA_DIR, 'stations-extra.json');
+// Horaires d'ouverture par jour (Google Maps + OSM)
+const HOURS_FILE = path.join(DATA_DIR, 'station-hours.json');
 
 // Serveurs Overpass gratuits, essayés dans l'ordre (souvent surchargés)
 const OVERPASS_URLS = [
@@ -257,6 +259,7 @@ function distanceMeters(lat1, lon1, lat2, lon2) {
 
 let PLACES = {};
 let GOOGLE = {};
+let HOURS = {};
 
 // Orthographe unique des marques (OSM contient "TOTAL", "Total Energies", "ViTO"...)
 const BRAND_ALIASES = {
@@ -355,7 +358,8 @@ function convertStation(element, manualNames, geocodeCache) {
     longitude,
     fuels,
     fuelsEstimated,
-    openingHours: tags.opening_hours || '',
+    // Semaine au format JSON (lundi → dimanche), vide si inconnue
+    openingHours: HOURS[stationId] ? JSON.stringify(HOURS[stationId]) : '',
     source: 'OpenStreetMap',
     sourceId: stationId,
     lastUpdate: new Date().toISOString(),
@@ -425,6 +429,7 @@ async function syncStations(db, { online = true } = {}) {
     const manualNames = readJson(MANUAL_NAMES_FILE, {});
     PLACES = readJson(PLACES_FILE, {});
     GOOGLE = readJson(GOOGLE_FILE, {});
+    HOURS = readJson(HOURS_FILE, {}).hours || {};
     const { cache, added } = await geocodeUnnamed(fuelElements, manualNames, { online });
 
     const stations = fuelElements
@@ -451,7 +456,7 @@ async function syncStations(db, { online = true } = {}) {
         // Carburants inconnus : les deux carburants plafonnés par défaut
         fuels: { Gazole: 1, SP95: 1, SP98: null, E10: null, GPL: null },
         fuelsEstimated: true,
-        openingHours: '',
+        openingHours: HOURS[extra.id] ? JSON.stringify(HOURS[extra.id]) : '',
         source: 'Google Maps',
         sourceId: extra.id,
         lastUpdate: new Date().toISOString(),

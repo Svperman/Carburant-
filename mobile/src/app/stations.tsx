@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { isOpenNow, useNow } from '@/components/carburant/opening-hours';
 import { SearchBar } from '@/components/carburant/search-bar';
 import { C, shared } from '@/components/carburant/shared-styles';
 import { StationRow } from '@/components/carburant/station-row';
@@ -29,6 +30,8 @@ export default function StationsScreen() {
   const [search, setSearch] = useState('');
   const [fuelFilter, setFuelFilter] = useState<FuelFilter>('Tous');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [openOnly, setOpenOnly] = useState(false);
+  const now = useNow();
   const [sort, setSort] = useState<Sort>('name');
   const [position, setPosition] = useState<Location.LocationObject | null>(null);
   const [locating, setLocating] = useState(false);
@@ -68,7 +71,8 @@ export default function StationsScreen() {
         );
       const matchesFuel = fuelFilter === 'Tous' || station[FUEL_COLUMN[fuelFilter]] === 1;
       const matchesFavorite = !favoritesOnly || favorites.includes(station.station_id);
-      return matchesSearch && matchesFuel && matchesFavorite;
+      const matchesOpen = !openOnly || isOpenNow(station.opening_hours, now);
+      return matchesSearch && matchesFuel && matchesFavorite && matchesOpen;
     });
 
     if (position) {
@@ -88,7 +92,7 @@ export default function StationsScreen() {
         ? a.distance - b.distance
         : (a.name || '').localeCompare(b.name || '', 'fr')
     );
-  }, [stations, search, fuelFilter, favoritesOnly, favorites, sort, position]);
+  }, [stations, search, fuelFilter, favoritesOnly, favorites, sort, position, openOnly, now]);
 
   const header = (
     <View>
@@ -110,6 +114,11 @@ export default function StationsScreen() {
           label={`${favoritesOnly ? '★' : '☆'} Favoris (${favorites.length})`}
           active={favoritesOnly}
           onPress={() => setFavoritesOnly(v => !v)}
+        />
+        <Chip
+          label="● Ouvert maintenant"
+          active={openOnly}
+          onPress={() => setOpenOnly(v => !v)}
         />
       </View>
 
@@ -143,6 +152,7 @@ export default function StationsScreen() {
             station={item}
             isFavorite={favorites.includes(item.station_id)}
             onToggleFavorite={toggleFavorite}
+            now={now}
           />
         )}
         ListHeaderComponent={header}
@@ -153,7 +163,9 @@ export default function StationsScreen() {
                 ? 'Chargement des stations...'
                 : error
                   ? `Erreur : ${error}`
-                  : 'Aucune station ne correspond à ces critères.'}
+                  : openOnly
+                    ? 'Aucune station ouverte ne correspond à ces critères.'
+                    : 'Aucune station ne correspond à ces critères.'}
             </Text>
           </View>
         }
