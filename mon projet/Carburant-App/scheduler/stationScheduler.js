@@ -11,8 +11,15 @@ function scheduleStationSync(db) {
     try {
       const count = await db.getStationCount();
       if (count === 0) {
-        console.log('⛽ Aucune station en base : import automatique...');
-        await syncStations(db);
+        // 1) Import immédiat depuis les fichiers du dépôt (quelques secondes),
+        //    pour que l'appli affiche les stations dès le démarrage du serveur
+        console.log('⛽ Aucune station en base : import depuis les fichiers locaux...');
+        await syncStations(db, { online: false });
+
+        // 2) Puis mise à jour en ligne depuis OpenStreetMap (peut prendre plusieurs minutes)
+        syncStations(db).catch(error =>
+          console.error('❌ Mise à jour OSM des stations :', error.message)
+        );
       }
     } catch (error) {
       console.error('❌ Vérification des stations au démarrage :', error.message);
