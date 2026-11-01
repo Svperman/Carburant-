@@ -32,6 +32,16 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date() });
 });
 
+// Appli mobile (Expo) en version web : https://<serveur>/app
+// Générée avec « npx expo export --platform web » depuis le dossier mobile.
+const mobileWebPath = path.join(__dirname, 'app-web');
+if (fs.existsSync(mobileWebPath)) {
+  app.use('/app', express.static(mobileWebPath));
+  app.get(['/app', '/app/*'], (req, res) => {
+    res.sendFile(path.join(mobileWebPath, 'index.html'));
+  });
+}
+
 // Servir les fichiers statiques
 const clientBuildPath = path.join(__dirname, 'client', 'build');
 const publicPath = path.join(__dirname, 'public');
