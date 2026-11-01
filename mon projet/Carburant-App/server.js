@@ -67,6 +67,10 @@ if (fs.existsSync(mobileWebPath)) {
       }
     }));
   }
+  // Adresses par défaut que Safari (iPhone) essaie pour l'icône d'écran d'accueil
+  app.get(['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'], (req, res) => {
+    res.sendFile(path.join(pwaPath, 'apple-touch-icon.png'));
+  });
   app.get(['/app', '/app/', '/app/index.html'], sendApp);
   app.use('/app', express.static(mobileWebPath, { index: false }));
   app.get('/app/*', sendApp);
