@@ -27,6 +27,21 @@ async function runSynchronization(db) {
 
     const lastRecord = await db.getLatestPrice();
 
+    // "01/11/2026" → "2026-11"
+    const monthOf = (date) => {
+      const match = String(date || '').match(/^\d{2}\/(\d{2})\/(\d{4})$/);
+      return match ? `${match[2]}-${match[1]}` : null;
+    };
+    const newMonth = monthOf(prices._dateVigueur);
+    const lastMonth = lastRecord ? monthOf(lastRecord.date_validity) : null;
+
+    // Ne jamais remplacer des prix récents par des prix plus anciens
+    if (lastMonth && newMonth && newMonth < lastMonth) {
+      const message = `Prix ignorés : ${prices._dateVigueur} est plus ancien que le dernier relevé (${lastRecord.date_validity})`;
+      console.warn(`⚠️ ${message}`);
+      return { success: true, updated: false, message, data: lastRecord };
+    }
+
     // Prix déjà enregistrés pour cette date de validité
     if (
       lastRecord &&
@@ -47,7 +62,8 @@ async function runSynchronization(db) {
       : null;
 
     const priceData = {
-      date: new Date().toISOString().split('T')[0],
+      // Date du relevé = 1er jour du mois de l'arrêté (tri correct de l'historique)
+      date: newMonth ? `${newMonth}-01` : new Date().toISOString().split('T')[0],
       gazole: prices.Gazole.actuel,
       sp95: prices.SP95.actuel,
       butane: prices.Butane ? prices.Butane.actuel : null,

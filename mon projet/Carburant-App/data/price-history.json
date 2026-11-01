@@ -5,7 +5,8 @@
     "https://guide-reunion.fr/prix-du-carburant/",
     "https://guide-reunion.fr/breves/detail/prix-essence-gazole-gaz-janvier-2026/",
     "https://guide-reunion.fr/fileadmin/images/actus/gaz-carburant/2026-04-29-communique-prix-du-carburant-en-mai-2026.pdf",
-    "https://prix-carburant.eu/article/prix-carburants-outre-mer-prefet-fixe-prix-chaque-mois"
+    "https://prix-carburant.eu/article/prix-carburants-outre-mer-prefet-fixe-prix-chaque-mois",
+    "https://www.linfo.re/la-reunion/societe/prix-des-carburants-ce-dimanche-baisse-de-11-centimes-du-gazole-hausse-du-sans-plomb-de-11-centimes"
   ],
   "prices": [
     { "month": "2025-12", "gazole": 1.29, "sp95": 1.57, "butane": 18.48 },
@@ -18,6 +19,7 @@
     { "month": "2026-07", "gazole": 1.53, "sp95": 1.82, "butane": 22.29 },
     { "month": "2026-08", "gazole": 1.55, "sp95": 1.78, "butane": 20.29 },
     { "month": "2026-09", "gazole": 1.68, "sp95": 1.83, "butane": 20.60 },
-    { "month": "2026-10", "gazole": 1.80, "sp95": 2.00, "butane": 20.81 }
+    { "month": "2026-10", "gazole": 1.80, "sp95": 2.00, "butane": 20.81 },
+    { "month": "2026-11", "gazole": 1.69, "sp95": 2.11, "butane": 21.87 }
   ]
 }

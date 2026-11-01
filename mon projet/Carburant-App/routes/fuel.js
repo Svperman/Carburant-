@@ -4,11 +4,11 @@ const { runSynchronization } = require('../scheduler/fuelScheduler');
 // Prix maximums officiels utilisés seulement si la base est vide
 // (premier lancement, avant le premier relevé automatique).
 const FALLBACK = {
-  date: '2026-10-01',
-  date_validity: '01/10/2026',
-  gazole: 1.80,
-  sp95: 2.00,
-  butane: 20.81,
+  date: '2026-11-01',
+  date_validity: '01/11/2026',
+  gazole: 1.69,
+  sp95: 2.11,
+  butane: 21.87,
 };
 
 /**
