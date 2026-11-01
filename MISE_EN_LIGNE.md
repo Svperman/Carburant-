@@ -63,3 +63,17 @@ des applications). Puis, dans Render → service **carburant-reunion** → **Env
   Sans ce compte, garde **Expo Go** : tout fonctionne, sauf les notifications push distantes
   (les notifications locales, déclenchées à l'ouverture de l'appli quand les prix changent,
   marchent).
+
+## 6. Installer l'appli depuis le site (le plus simple, Android et iPhone)
+
+La version web `https://carburant-reunion.onrender.com/app/` est installable comme une appli
+(fichiers dans `mon projet/Carburant-App/pwa/`) :
+
+- **Android** : ouvrir le lien dans Chrome → **Installer l'application**.
+- **iPhone** : ouvrir le lien dans **Safari** → **Partager** → **Sur l'écran d'accueil**.
+- **APK sans EAS** : sur https://pwabuilder.com, coller `https://carburant-reunion.onrender.com/app/`
+  → **Package for stores** → **Android** → télécharger, puis installer le fichier `.apk`.
+  Garder `signing.keystore` et `signing-key-info.txt` du zip pour les futures mises à jour.
+
+L'appli affiche tout de suite les derniers prix connus, même pendant le réveil du serveur gratuit,
+puis se met à jour toute seule. Les mises à jour poussées sur GitHub arrivent sans réinstaller.

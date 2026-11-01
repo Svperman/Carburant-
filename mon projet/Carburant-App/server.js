@@ -34,12 +34,42 @@ app.get('/api/health', (req, res) => {
 
 // Appli mobile (Expo) en version web : https://<serveur>/app
 // Générée avec « npx expo export --platform web » depuis le dossier mobile.
+// Le dossier pwa/ (manifeste, service worker, icônes) la rend installable
+// sur l'écran d'accueil et convertible en APK avec PWABuilder.
 const mobileWebPath = path.join(__dirname, 'app-web');
+const pwaPath = path.join(__dirname, 'pwa');
 if (fs.existsSync(mobileWebPath)) {
-  app.use('/app', express.static(mobileWebPath));
-  app.get(['/app', '/app/*'], (req, res) => {
-    res.sendFile(path.join(mobileWebPath, 'index.html'));
-  });
+  const PWA_TAGS = [
+    '<link rel="manifest" href="/app/manifest.webmanifest">',
+    '<meta name="theme-color" content="#F2F0E6">',
+    '<meta name="apple-mobile-web-app-capable" content="yes">',
+    '<meta name="mobile-web-app-capable" content="yes">',
+    '<meta name="apple-mobile-web-app-title" content="Carburant 974">',
+    '<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">',
+    '<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/app/sw.js",{scope:"/app/"}).catch(function(){});});}</script>'
+  ].join('');
+  let appHtml = null;
+  const appIndex = () => {
+    if (appHtml === null) {
+      const html = fs.readFileSync(path.join(mobileWebPath, 'index.html'), 'utf8');
+      appHtml = fs.existsSync(pwaPath) ? html.replace('</head>', PWA_TAGS + '</head>') : html;
+    }
+    return appHtml;
+  };
+  const sendApp = (req, res) => res.type('html').set('Cache-Control', 'no-cache').send(appIndex());
+
+  if (fs.existsSync(pwaPath)) {
+    app.use('/app', express.static(pwaPath, {
+      index: false,
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('sw.js')) res.set('Cache-Control', 'no-cache');
+        if (filePath.endsWith('.webmanifest')) res.type('application/manifest+json');
+      }
+    }));
+  }
+  app.get(['/app', '/app/', '/app/index.html'], sendApp);
+  app.use('/app', express.static(mobileWebPath, { index: false }));
+  app.get('/app/*', sendApp);
 }
 
 // Servir les fichiers statiques

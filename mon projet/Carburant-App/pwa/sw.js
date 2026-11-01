@@ -1,0 +1,56 @@
+// Carburant Réunion — service worker (appli installable + hors ligne)
+// Change VERSION si tu modifies ce fichier pour forcer le rafraîchissement.
+const VERSION = 'carburant-v1';
+
+self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((cles) => Promise.all(cles.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+function mettreEnCache(req, res) {
+  if (res && (res.ok || res.type === 'opaque')) {
+    const copie = res.clone();
+    caches.open(VERSION).then((c) => c.put(req, copie));
+  }
+  return res;
+}
+
+// Affiche tout de suite la dernière version connue, et met à jour en arrière-plan.
+// Utile quand le serveur gratuit se réveille (30 à 60 s) : l'appli s'ouvre quand même.
+function rapideEtFrais(e, cle) {
+  const reseau = fetch(e.request).then((res) => mettreEnCache(cle || e.request, res));
+  e.respondWith(
+    caches.match(cle || e.request).then((hit) => {
+      if (hit) { e.waitUntil(reseau.catch(() => {})); return hit; }
+      return reseau;
+    })
+  );
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Page de l'appli
+  if (req.mode === 'navigate' && url.origin === location.origin && url.pathname.startsWith('/app')) {
+    rapideEtFrais(e, '/app/');
+    return;
+  }
+
+  // Données (prix, historique, stations)
+  if (url.origin === location.origin && url.pathname.startsWith('/api/')) {
+    rapideEtFrais(e);
+    return;
+  }
+
+  // Fichiers de l'appli (noms uniques à chaque build) : cache d'abord
+  if (url.origin === location.origin && url.pathname.startsWith('/app/')) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => mettreEnCache(req, res))));
+  }
+});
