@@ -4,10 +4,15 @@ const { syncStations } = require('../utils/osmStations');
 module.exports = function stationsRouter(db) {
   const router = express.Router();
 
+  // Au réveil du serveur, la base est vide le temps d'importer les stations :
+  // on attend cet import plutôt que de renvoyer une liste vide
+  const waitForStations = () => Promise.resolve(db.stationsReady).catch(() => {});
+
   // GET /api/stations
   // Retourne toutes les stations
   router.get('/', async (req, res) => {
     try {
+      await waitForStations();
       const stations = await db.getStations();
       res.json(stations);
     } catch (error) {
@@ -22,6 +27,7 @@ module.exports = function stationsRouter(db) {
   // Retourne le nombre de stations
   router.get('/count', async (req, res) => {
     try {
+      await waitForStations();
       const count = await db.getStationCount();
       res.json({ count });
     } catch (error) {

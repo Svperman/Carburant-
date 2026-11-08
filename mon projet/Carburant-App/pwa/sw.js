@@ -1,6 +1,6 @@
 // Carburant Réunion — service worker (appli installable + hors ligne)
 // Change VERSION si tu modifies ce fichier pour forcer le rafraîchissement.
-const VERSION = 'carburant-v1';
+const VERSION = 'carburant-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -15,7 +15,13 @@ self.addEventListener('activate', (e) => {
 function mettreEnCache(req, res) {
   if (res && (res.ok || res.type === 'opaque')) {
     const copie = res.clone();
-    caches.open(VERSION).then((c) => c.put(req, copie));
+    // Ne jamais garder en mémoire une liste de stations vide
+    const url = new URL(typeof req === 'string' ? req : req.url, location.origin);
+    const verif = url.pathname.startsWith('/api/stations') && res.type !== 'opaque'
+      ? copie.clone().text().then((t) => t.trim() !== '[]')
+      : Promise.resolve(true);
+    verif.then((ok) => ok && caches.open(VERSION).then((c) => c.put(req, copie)))
+      .catch(() => {});
   }
   return res;
 }
