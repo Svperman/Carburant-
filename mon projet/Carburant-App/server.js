@@ -99,12 +99,14 @@ if (fs.existsSync(clientBuildPath)) {
     res.json({
       message: '✅ API Backend actif',
       apiUrl: '/api/fuel',
-      endpoints: {
-        GET: '/api/fuel (tous les prix)',
-        GET: '/api/fuel/latest (dernier prix)',
-        POST: '/api/fuel/update (mise à jour manuelle)',
-        GET: '/api/health (vérification)'
-      }
+      endpoints: [
+        'GET /api/fuel (tous les relevés)',
+        'GET /api/fuel/latest (dernier prix)',
+        'GET /api/fuel/history (évolution mensuelle)',
+        'GET /api/stations (stations-service)',
+        'POST /api/fuel/update (mise à jour manuelle)',
+        'GET /api/health (vérification)'
+      ]
     });
   });
 }

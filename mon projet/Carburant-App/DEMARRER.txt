@@ -54,7 +54,7 @@ Lisez dans cet ordre:
 
   1. COMMENCER_ICI.txt  ← Guide complet (commencez ici!)
   2. README.md          ← Documentation technique
-  3. HEROKU_DEPLOY.md   ← Guide déploiement en ligne
+  3. ../../MISE_EN_LIGNE.md ← Mise en ligne gratuite sur Render
   4. DEPLOYMENT.md      ← Autres options déploiement
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -64,8 +64,8 @@ Lisez dans cet ordre:
 Backend:
   ✅ Express API (http://localhost:5000/api/fuel)
   ✅ SQLite Database (data/carburant.db)
-  ✅ Web Scraper (prix-carburant.eu)
-  ✅ Cron Automation (2 du mois à 8h)
+  ✅ Récupération des prix (guide-reunion.fr, prix-carburant.eu en secours)
+  ✅ Mise à jour automatique (1er et 2 du mois à 7h, 12h et 18h)
 
 Frontend:
   ✅ HTML/CSS/JS Simple (public/index.html) - PRÊT
@@ -77,8 +77,8 @@ Frontend:
 
 🔄 AUTOMATISATION
 
-✅ Mise à jour automatique le 2 du mois à 8h
-✅ Scraping de prix-carburant.eu
+✅ Mise à jour automatique le 1er et le 2 du mois (7h, 12h, 18h)
+✅ Prix lus sur guide-reunion.fr (prix-carburant.eu en secours)
 ✅ Calcul des variations (hausse/baisse/stable)
 ✅ Gestion complète des erreurs
 ✅ Logs en temps réel
@@ -87,17 +87,9 @@ Frontend:
 
 🚀 DÉPLOYER EN LIGNE (Optionnel)
 
-Voir HEROKU_DEPLOY.md pour:
-  ☁️  Heroku (gratuit avec limites)
-  🔵 Railway (gratuit, illimité) ← Recommandé
-  🟣 Render (gratuit)
-  🖥️  VPS personnel
-
-Commandes rapides Heroku:
-  heroku login
-  heroku create carburant-reunion
-  git push heroku main
-  heroku open
+Le site est en ligne sur Render (gratuit, sans carte bancaire) :
+  https://carburant-reunion.onrender.com/app
+Voir MISE_EN_LIGNE.md à la racine du dépôt pour le remettre en ligne.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

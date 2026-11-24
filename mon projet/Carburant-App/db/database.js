@@ -8,18 +8,25 @@ class Database {
   }
 
   init() {
-    this.db = new sqlite3.Database(this.dbPath, (err) => {
-      if (err) {
-        console.error('❌ Erreur connexion DB:', err);
-        return;
-      }
+    // Promesse résolue quand les tables existent et que l'historique des prix
+    // est chargé : la première vérification des prix l'attend (sinon, au réveil
+    // du serveur, le mois en cours paraissait « nouveau » et les notifications
+    // repartaient)
+    this.pricesReady = new Promise(resolve => {
+      this.db = new sqlite3.Database(this.dbPath, (err) => {
+        if (err) {
+          console.error('❌ Erreur connexion DB:', err);
+          resolve();
+          return;
+        }
 
-      console.log('✅ Base de données connectée');
-      // serialize : les requêtes s'exécutent dans l'ordre
-      // (création des tables avant l'ajout de colonnes)
-      this.db.serialize(() => {
-        this.createTables();
-        this.seedPriceHistory();
+        console.log('✅ Base de données connectée');
+        // serialize : les requêtes s'exécutent dans l'ordre
+        // (création des tables avant l'ajout de colonnes)
+        this.db.serialize(() => {
+          this.createTables();
+          this.seedPriceHistory(resolve);
+        });
       });
     });
   }
@@ -124,19 +131,22 @@ class Database {
    * Ajoute en base l'historique de data/price-history.json
    * pour les mois qui n'y sont pas encore (ne remplace jamais un relevé existant).
    */
-  seedPriceHistory() {
+  seedPriceHistory(done = () => {}) {
     let history = [];
     try {
       history = require('../data/price-history.json').prices || [];
     } catch {
+      done();
       return;
     }
 
     this.db.all(`SELECT date_validity FROM prices`, (err, rows) => {
       if (err) {
         console.error('❌ Lecture historique des prix :', err.message);
+        done();
         return;
       }
+      const inserts = [];
 
       const existing = new Set((rows || []).map(row => row.date_validity));
       let previous = null;
@@ -154,7 +164,7 @@ class Database {
             return '= stable';
           };
 
-          this.addPrice({
+          inserts.push(this.addPrice({
             date: `${year}-${month}-01`,
             gazole: entry.gazole,
             sp95: entry.sp95,
@@ -169,16 +179,19 @@ class Database {
             errorMessage: null,
           }).catch(error =>
             console.error(`❌ Historique ${entry.month} :`, error.message)
-          );
+          ));
           added++;
         }
 
         previous = entry;
       }
 
-      if (added > 0) {
-        console.log(`✅ Historique des prix : ${added} mois ajoutés`);
-      }
+      Promise.all(inserts).then(() => {
+        if (added > 0) {
+          console.log(`✅ Historique des prix : ${added} mois ajoutés`);
+        }
+        done();
+      });
     });
   }
 

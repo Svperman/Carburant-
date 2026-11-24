@@ -43,11 +43,11 @@
   "scripts": {
     "start": "expo start",
     "start:go": "expo start --go",
-    "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "build:web": "expo export --platform web --output-dir \"../mon projet/Carburant-App/app-web\" --clear"
   },
   "private": true
 }

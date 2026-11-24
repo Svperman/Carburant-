@@ -4,6 +4,21 @@ const mailer = require('../utils/mailer');
 const smsNotifier = require('../utils/smsNotifier');
 const pushNotifier = require('../utils/pushNotifier');
 
+// Mois déjà annoncés par ce serveur (la tâche tourne 3 fois le 1er du mois,
+// plus les mises à jour manuelles : une seule notification par mois)
+const notifiedMonths = new Set();
+
+// Dernier mois enregistré dans data/price-history.json (tenu à jour par
+// GitHub Actions) : un mois déjà présent a déjà été annoncé
+function lastCommittedMonth() {
+  try {
+    const prices = require('../data/price-history.json').prices || [];
+    return prices.length ? prices[prices.length - 1].month : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Récupère les prix officiels et les enregistre en base s'ils sont nouveaux.
  * Utilisée par le planificateur ET par la route POST /api/fuel/update.
@@ -14,6 +29,9 @@ async function runSynchronization(db) {
   console.log('⏰ Vérification des prix de carburant (La Réunion)...');
 
   try {
+    // Attend que l'historique soit chargé en base (réveil du serveur)
+    await db.pricesReady;
+
     const prices = await getFuelPrices();
 
     if (!prices || !prices.Gazole || !prices.SP95) {
@@ -80,15 +98,23 @@ async function runSynchronization(db) {
     const id = await db.addPrice(priceData);
     console.log(`✅ Nouveaux prix enregistrés (ID: ${id}) pour la période du ${prices._dateVigueur}`);
 
-    // Notifications email, SMS et push (non bloquantes)
-    mailer.sendNewPriceNotification(priceData)
-      .catch(err => console.error('Notification email échouée :', err.message));
+    // Notifications email, SMS et push (non bloquantes), une seule fois par
+    // mois et seulement pour un mois plus récent que l'historique du dépôt
+    const committed = lastCommittedMonth();
+    if (newMonth && !notifiedMonths.has(newMonth) && (!committed || newMonth > committed)) {
+      notifiedMonths.add(newMonth);
 
-    smsNotifier.sendPriceSms(priceData)
-      .catch(err => console.error('Notification SMS échouée :', err.message));
+      mailer.sendNewPriceNotification(priceData)
+        .catch(err => console.error('Notification email échouée :', err.message));
 
-    pushNotifier.sendPricePushNotification(db, priceData)
-      .catch(err => console.error('Notification push échouée :', err.message));
+      smsNotifier.sendPriceSms(priceData)
+        .catch(err => console.error('Notification SMS échouée :', err.message));
+
+      pushNotifier.sendPricePushNotification(db, priceData)
+        .catch(err => console.error('Notification push échouée :', err.message));
+    } else {
+      console.log(`ℹ️ Notifications déjà envoyées pour ${newMonth || 'ce mois'} : pas de nouvel envoi.`);
+    }
 
     const saved = await db.getLatestPrice();
     return {

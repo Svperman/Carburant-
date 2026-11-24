@@ -1,5 +1,6 @@
 const express = require('express');
 const { syncStations } = require('../utils/osmStations');
+const cooldown = require('../utils/cooldown');
 
 module.exports = function stationsRouter(db) {
   const router = express.Router();
@@ -40,7 +41,7 @@ module.exports = function stationsRouter(db) {
 
   // POST /api/stations/update
   // Relance la synchronisation OpenStreetMap à la demande
-  router.post('/update', async (req, res) => {
+  router.post('/update', cooldown(30), async (req, res) => {
     const result = await syncStations(db);
     res.status(result.success ? 200 : 502).json(result);
   });

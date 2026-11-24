@@ -1,5 +1,6 @@
 const express = require('express');
 const { runSynchronization } = require('../scheduler/fuelScheduler');
+const cooldown = require('../utils/cooldown');
 
 // Prix maximums officiels utilisés seulement si la base est vide
 // (premier lancement, avant le premier relevé automatique).
@@ -98,7 +99,7 @@ module.exports = function fuelRouter(db) {
   });
 
   // Mise à jour manuelle des prix (même logique que le planificateur)
-  router.post('/update', async (req, res) => {
+  router.post('/update', cooldown(5), async (req, res) => {
     const result = await runSynchronization(db);
 
     if (!result.success) {

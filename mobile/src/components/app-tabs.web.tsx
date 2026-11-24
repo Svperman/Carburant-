@@ -1,5 +1,5 @@
 import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native';
 
 import { C } from '@/components/carburant/shared-styles';
 
@@ -24,7 +24,8 @@ export default function AppTabs() {
 
 function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
   return (
-    <Pressable {...props} style={[styles.tab, isFocused && styles.tabActive]}>
+    // Les props de TabTrigger visent une View ; Pressable accepte les mêmes à l'exécution
+    <Pressable {...(props as PressableProps)} style={[styles.tab, isFocused && styles.tabActive]}>
       <Text style={[styles.tabText, isFocused && styles.tabTextActive]}>{children}</Text>
     </Pressable>
   );

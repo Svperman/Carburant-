@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { API_URL } from '@/constants/api';
+import { errorMessage, fetchJson } from '@/lib/fetch-json';
 import type { PriceHistoryPoint } from '@/types/carburant';
 
 // Charge l'évolution mensuelle des prix depuis GET /api/fuel/history
@@ -10,22 +10,23 @@ export function usePriceHistory() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch(`${API_URL}/api/fuel/history`)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`Serveur : erreur ${response.status}`);
-        }
-        return response.json();
-      })
+    let active = true;
+
+    fetchJson<{ data?: PriceHistoryPoint[] }>('/api/fuel/history')
       .then(result => {
-        setHistory(Array.isArray(result?.data) ? result.data : []);
-        setLoading(false);
+        if (active) setHistory(Array.isArray(result?.data) ? result.data : []);
       })
       .catch(err => {
         console.error('Erreur API historique:', err);
-        setError(String(err?.message ?? err));
-        setLoading(false);
+        if (active) setError(errorMessage(err));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return { history, loading, error };

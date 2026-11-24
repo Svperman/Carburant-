@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { API_URL } from '@/constants/api';
+import { errorMessage, fetchJson } from '@/lib/fetch-json';
 import { notifyIfPricesChanged } from '@/lib/price-notifications';
 import type { FuelData } from '@/types/carburant';
 
@@ -11,18 +12,12 @@ export function useFuelPrices() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch(`${API_URL}/api/fuel/latest`)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`Serveur : erreur ${response.status}`);
-        }
-        return response.json();
-      })
-      .then(async (result: FuelData) => {
-        if (!result?.prices) {
-          throw new Error('Réponse du serveur invalide');
-        }
+    let active = true;
 
+    fetchJson<FuelData>('/api/fuel/latest')
+      .then(async result => {
+        if (!result?.prices) throw new Error('Réponse du serveur invalide');
+        if (!active) return;
         setFuel(result);
         setLoading(false);
 
@@ -30,9 +25,14 @@ export function useFuelPrices() {
       })
       .catch(err => {
         console.error('Erreur API carburant:', err);
-        setError(`${err?.message ?? err} — serveur injoignable à ${API_URL} ?`);
+        if (!active) return;
+        setError(`${errorMessage(err)} — serveur injoignable à ${API_URL || 'cette adresse'} ?`);
         setLoading(false);
       });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return { fuel, loading, error };
