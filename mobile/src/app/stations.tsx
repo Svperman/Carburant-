@@ -11,6 +11,7 @@ import { useFavorites } from '@/hooks/use-favorites';
 import { useStations } from '@/hooks/use-stations';
 import { FUEL_FILTERS, type FuelFilter, type Station } from '@/types/carburant';
 import { calculateDistance } from '@/utils/geo';
+import { compareByName, matchesSearch, normalizeText } from '@/utils/search';
 
 type Sort = 'name' | 'distance';
 
@@ -61,18 +62,15 @@ export default function StationsScreen() {
   };
 
   const list = useMemo(() => {
-    const text = search.toLowerCase().trim();
+    const query = normalizeText(search);
+    const favoriteIds = new Set(favorites);
 
     let result = stations.filter(station => {
-      const matchesSearch =
-        !text ||
-        [station.name, station.city, station.address, station.brand].some(field =>
-          field?.toLowerCase().includes(text)
-        );
+      const matchesText = matchesSearch(station, query);
       const matchesFuel = fuelFilter === 'Tous' || station[FUEL_COLUMN[fuelFilter]] === 1;
-      const matchesFavorite = !favoritesOnly || favorites.includes(station.station_id);
+      const matchesFavorite = !favoritesOnly || favoriteIds.has(station.station_id);
       const matchesOpen = !openOnly || isOpenNow(station.opening_hours, now);
-      return matchesSearch && matchesFuel && matchesFavorite && matchesOpen;
+      return matchesText && matchesFuel && matchesFavorite && matchesOpen;
     });
 
     if (position) {
@@ -90,7 +88,7 @@ export default function StationsScreen() {
     return [...result].sort((a, b) =>
       sort === 'distance' && a.distance !== undefined && b.distance !== undefined
         ? a.distance - b.distance
-        : (a.name || '').localeCompare(b.name || '', 'fr')
+        : compareByName(a, b)
     );
   }, [stations, search, fuelFilter, favoritesOnly, favorites, sort, position, openOnly, now]);
 

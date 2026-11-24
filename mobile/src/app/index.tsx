@@ -22,6 +22,7 @@ import { sendTestNotification } from '@/lib/price-notifications';
 import { registerForPushNotifications } from '@/lib/push-notifications';
 import type { FuelFilter, Station } from '@/types/carburant';
 import { calculateDistance, REUNION_REGION } from '@/utils/geo';
+import { matchesSearch, normalizeText } from '@/utils/search';
 
 // Nombre de stations affichées en mode "autour de moi"
 const NEARBY_LIMIT = 20;
@@ -54,14 +55,11 @@ export default function HomeScreen() {
 
   // Stations correspondant à la recherche, au carburant et aux favoris
   const filteredStations = useMemo(() => {
-    const text = search.toLowerCase().trim();
+    const query = normalizeText(search);
+    const favoriteIds = new Set(favorites);
 
     const matches = stations.filter(station => {
-      const matchesSearch =
-        !text ||
-        [station.name, station.city, station.address, station.brand].some(field =>
-          field?.toLowerCase().includes(text)
-        );
+      const matchesText = matchesSearch(station, query);
 
       const matchesFuel =
         fuelFilter === 'Tous' ||
@@ -71,9 +69,9 @@ export default function HomeScreen() {
         (fuelFilter === 'E10' && station.e10 === 1) ||
         (fuelFilter === 'GPL' && station.gpl === 1);
 
-      const matchesFavorite = !favoritesOnly || favorites.includes(station.station_id);
+      const matchesFavorite = !favoritesOnly || favoriteIds.has(station.station_id);
 
-      return matchesSearch && matchesFuel && matchesFavorite;
+      return matchesText && matchesFuel && matchesFavorite;
     });
 
     if (!nearbyMode || !userLocation) {

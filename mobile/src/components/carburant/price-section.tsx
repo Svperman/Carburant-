@@ -4,6 +4,7 @@ import type { FuelData } from '@/types/carburant';
 import { formatPeriod, formatPrice } from '@/utils/format';
 
 import { C, shared } from './shared-styles';
+import { LoadingCard } from './loading-card';
 
 type Props = {
   fuel: FuelData | null;
@@ -31,9 +32,7 @@ export function PriceSection({ fuel, loading, error }: Props) {
       </View>
 
       {loading ? (
-        <View style={shared.loadingCard}>
-          <Text style={shared.emptyText}>Chargement des prix...</Text>
-        </View>
+        <LoadingCard label="Chargement des prix..." />
       ) : error ? (
         <View style={shared.loadingCard}>
           <Text style={shared.emptyText}>Erreur : {error}</Text>
