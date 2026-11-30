@@ -126,7 +126,8 @@ function parseGuideReunion(text) {
   const plain = normalize(text);
 
   const header = plain.match(
-    /prix du carburant et du gaz a la reunion en ([a-z]+) (\d{4})/
+    // "prix du carburant et du gaz" (jusqu'en nov. 2026) ou "prix des carburants et du gaz"
+    /prix (?:du|des) carburants? et du gaz a la reunion en ([a-z]+) (\d{4})/
   );
   if (!header) {
     throw new Error('guide-reunion.fr : titre « Les prix du carburant et du Gaz » introuvable');
