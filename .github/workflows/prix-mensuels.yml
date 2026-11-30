@@ -6,9 +6,10 @@ name: Prix mensuels
 
 on:
   schedule:
-    # 04:00 et 12:00 UTC = 08:00 et 16:00 à La Réunion, les 1er, 2 et 3 du mois
-    # (l'arrêté est parfois publié avec un peu de retard)
-    - cron: '0 4,12 1,2,3 * *'
+    # 04:00 et 12:00 UTC = 08:00 et 16:00 à La Réunion, tous les jours :
+    # l'arrêté est parfois publié en retard ou modifié en cours de mois.
+    # Le fichier n'est enregistré que si les prix ont changé.
+    - cron: '0 4,12 * * *'
   # Bouton "Run workflow" dans l'onglet Actions, pour lancer à la demande
   workflow_dispatch:
 
