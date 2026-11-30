@@ -1,6 +1,6 @@
 // Carburant Réunion — service worker (appli installable + hors ligne)
 // Change VERSION si tu modifies ce fichier pour forcer le rafraîchissement.
-const VERSION = 'carburant-v2';
+const VERSION = 'carburant-v3';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -38,6 +38,49 @@ function rapideEtFrais(e, cle) {
   );
 }
 
+// Prix : le réseau d'abord, pour ne jamais afficher l'ancien mois quand le
+// serveur répond. S'il dort (réveil de 30 à 60 s), on affiche la dernière
+// version connue au bout de 4 s, puis on prévient la page dès que les
+// nouveaux prix arrivent pour qu'elle se rafraîchisse.
+function prixFrais(e) {
+  const req = e.request;
+  const ancien = caches.match(req);
+  let reseauArrive = false; // le réseau a répondu avant la version en cache
+  let cacheAffiche = false; // la version en cache a été affichée faute de réseau
+  let copie = null;
+
+  const brut = fetch(req);
+  const reseau = brut.then((res) => {
+    if (!res || !res.ok) throw new Error('réponse ' + (res && res.status));
+    if (!cacheAffiche) reseauArrive = true;
+    copie = res.clone();
+    return res;
+  });
+
+  // Mise en cache + alerte à la page, déclarée tout de suite (obligatoire)
+  e.waitUntil(reseau.then(() => Promise.all([
+    caches.match(req).then((hit) => (hit ? hit.text() : null)),
+    copie.clone().text(),
+  ])).then(([avant, nouveau]) => caches.open(VERSION)
+    .then((c) => c.put(req, copie))
+    .then(() => {
+      if (cacheAffiche && avant !== null && avant !== nouveau) {
+        return self.clients.matchAll({ type: 'window' })
+          .then((cl) => cl.forEach((c) => c.postMessage({ type: 'prix-maj' })));
+      }
+    })).catch(() => {}));
+
+  const secours = () => ancien.then((hit) => hit || brut);
+  const attente = new Promise((ok) => setTimeout(ok, 4000))
+    .then(() => ancien)
+    .then((hit) => {
+      if (hit && !reseauArrive) { cacheAffiche = true; return hit; }
+      return reseau.catch(secours);
+    });
+
+  e.respondWith(Promise.race([reseau.catch(() => attente), attente]).catch(secours));
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -49,7 +92,13 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Données (prix, historique, stations)
+  // Prix officiels : toujours les plus récents possible
+  if (url.origin === location.origin && url.pathname.startsWith('/api/fuel/')) {
+    prixFrais(e);
+    return;
+  }
+
+  // Autres données (stations…)
   if (url.origin === location.origin && url.pathname.startsWith('/api/')) {
     rapideEtFrais(e);
     return;

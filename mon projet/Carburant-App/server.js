@@ -46,7 +46,9 @@ if (fs.existsSync(mobileWebPath)) {
     '<meta name="mobile-web-app-capable" content="yes">',
     '<meta name="apple-mobile-web-app-title" content="Carburant 974">',
     '<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">',
-    '<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/app/sw.js",{scope:"/app/"}).catch(function(){});});}</script>'
+    // Recharge la page quand de nouveaux prix arrivent après le réveil du
+    // serveur, ou quand une nouvelle version du service worker prend la main.
+    '<script>if("serviceWorker" in navigator){var sw=navigator.serviceWorker,avait=!!sw.controller,fait=false,recharger=function(){if(!fait){fait=true;location.reload();}};sw.addEventListener("message",function(e){if(e.data&&e.data.type==="prix-maj")recharger();});sw.addEventListener("controllerchange",function(){if(avait)recharger();});window.addEventListener("load",function(){sw.register("/app/sw.js",{scope:"/app/"}).catch(function(){});});}</script>'
   ].join('');
   let appHtml = null;
   const appIndex = () => {
