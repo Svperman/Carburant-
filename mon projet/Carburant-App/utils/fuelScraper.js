@@ -171,9 +171,14 @@ function parseGuideReunion(text) {
   };
 
   if (butane) {
+    // Ligne "Gaz (…) 18,00 € (au lieu de 21,87 €) …" : on veut le prix avant aide
+    // (celui entre parenthèses), comme dans price-history.json.
+    const gaz = table.match(
+      /\bgaz \([^)]*\)\s*(\d+[.,]\d+)\s*€?\s*(?:\(au lieu de (\d+[.,]\d+))?/
+    );
     result.Butane = {
       actuel: butane,
-      precedent: previousOf(/\bgaz \([^)]*\)\s*(\d+[.,]\d+)/),
+      precedent: gaz ? toNumber(gaz[2] || gaz[1]) : null,
     };
   }
 
