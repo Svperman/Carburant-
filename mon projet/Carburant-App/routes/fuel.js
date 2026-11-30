@@ -5,11 +5,11 @@ const cooldown = require('../utils/cooldown');
 // Prix maximums officiels utilisés seulement si la base est vide
 // (premier lancement, avant le premier relevé automatique).
 const FALLBACK = {
-  date: '2026-11-01',
-  date_validity: '01/11/2026',
-  gazole: 1.69,
-  sp95: 2.11,
-  butane: 21.87,
+  date: '2026-12-01',
+  date_validity: '01/12/2026',
+  gazole: 1.62,
+  sp95: 1.82,
+  butane: 22.52,
 };
 
 /**

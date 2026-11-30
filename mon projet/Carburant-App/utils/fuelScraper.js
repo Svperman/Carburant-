@@ -208,6 +208,11 @@ function parsePrixCarburantEu(text) {
     };
   }
 
+  // Le butane de ce site n'est pas fiable : il donne tantôt le prix avant l'aide
+  // de la Région (21,87 € en novembre 2026), tantôt après (18 € en décembre 2026).
+  // On l'ignore ; l'historique garde le prix avant aide déjà enregistré.
+  delete result.Butane;
+
   const dateMatch = text.substring(endIdx, endIdx + 80).match(/(\d{2}\/\d{2}\/\d{4})/);
   result._dateVigueur = dateMatch ? dateMatch[1] : '';
   result._source = PRIX_CARBURANT_EU_URL;

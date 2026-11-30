@@ -53,7 +53,10 @@ async function main() {
     month,
     gazole: prices.Gazole.actuel,
     sp95: prices.SP95.actuel,
-    butane: prices.Butane ? prices.Butane.actuel : null,
+    // Source sans butane fiable : on garde la valeur déjà enregistrée pour ce mois.
+    butane: prices.Butane
+      ? prices.Butane.actuel
+      : (byMonth.get(month) ? byMonth.get(month).butane : null),
   };
 
   const changes = [];
