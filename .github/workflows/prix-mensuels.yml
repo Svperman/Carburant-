@@ -36,6 +36,7 @@ jobs:
         run: node scripts/update-price-history.js
 
       - name: Enregistrer s'il y a du nouveau
+        id: enregistrer
         run: |
           if git diff --quiet -- data/price-history.json; then
             echo "Aucun changement."
@@ -46,3 +47,19 @@ jobs:
           git add data/price-history.json
           git commit -m "Prix plafonds : mise à jour automatique"
           git push
+          echo "pousse=oui" >> "$GITHUB_OUTPUT"
+
+      - name: Redéployer le serveur sur Render
+        if: steps.enregistrer.outputs.pousse == 'oui'
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          # Un push fait par une Action ne relance pas « Déploiement Render » :
+          # on appelle le Deploy Hook ici (voir deploy-render.yml).
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::warning::Secret RENDER_DEPLOY_HOOK_URL absent : Render ne sera pas redéployé automatiquement."
+            exit 0
+          fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" > /dev/null \
+            && echo "🚀 Redéploiement demandé à Render" \
+            || echo "::warning::Appel du Deploy Hook Render échoué"
