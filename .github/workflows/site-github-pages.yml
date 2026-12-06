@@ -1,0 +1,85 @@
+# Publie l'appli sur GitHub Pages : https://svperman.github.io/Carburant-/
+# (remplace le serveur Render : plus de serveur, seulement des fichiers).
+#
+# Le site contient l'appli web (export Expo du dossier mobile/) et les données
+# en JSON : api/fuel/latest.json, api/fuel/history.json, api/stations.json.
+#
+# Lancé :
+#   - à chaque modification de l'appli poussée sur main,
+#   - par l'Action « Prix mensuels » (8 h et 16 h à La Réunion) et
+#     « Géocodage des stations », après leur propre mise à jour,
+#   - à la demande : onglet Actions → « Site GitHub Pages » → Run workflow.
+#
+# Réglage une seule fois : Settings → Pages → Source : « GitHub Actions ».
+name: Site GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mon projet/Carburant-App/**'
+      - 'mobile/**'
+      - '.github/workflows/site-github-pages.yml'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois, sans annuler celle en cours
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Toujours la dernière version de main (les prix viennent peut-être
+      # d'être enregistrés par l'Action qui nous appelle)
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Noms de stations retrouvés par géocodage : évite de tout refaire
+      - uses: actions/cache@v4
+        with:
+          path: mon projet/Carburant-App/data/*.cache.json
+          key: stations-${{ github.run_id }}
+          restore-keys: stations-
+
+      - name: Installer les dépendances
+        run: |
+          npm ci --omit=dev --prefix "mon projet/Carburant-App"
+          npm ci --prefix mobile
+
+      - name: Exporter l'appli web
+        working-directory: mobile
+        env:
+          CI: '1'
+        run: EXPO_BASE_URL="/${GITHUB_REPOSITORY#*/}" npx expo export --platform web --output-dir ../_site --clear
+
+      - name: Ajouter les données et l'appli installable
+        working-directory: mon projet/Carburant-App
+        run: PAGES_BASE="/${GITHUB_REPOSITORY#*/}/" node scripts/build-github-pages.js ../../_site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

@@ -8,7 +8,7 @@ let request: Promise<Station[]> | null = null;
 
 function fetchStations(): Promise<Station[]> {
   if (!request) {
-    request = fetchJson<unknown>('/api/stations')
+    request = fetchJson<unknown>('/api/stations.json')
       .then(result => (Array.isArray(result) ? (result as Station[]) : []))
       .catch(error => {
         request = null; // on pourra réessayer

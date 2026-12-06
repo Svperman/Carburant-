@@ -14,7 +14,7 @@ export function useFuelPrices() {
   useEffect(() => {
     let active = true;
 
-    fetchJson<FuelData>('/api/fuel/latest')
+    fetchJson<FuelData>('/api/fuel/latest.json')
       .then(async result => {
         if (!result?.prices) throw new Error('Réponse du serveur invalide');
         if (!active) return;

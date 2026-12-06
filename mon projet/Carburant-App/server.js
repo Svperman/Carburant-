@@ -22,6 +22,15 @@ app.use(express.json());
 const db = new Database();
 db.init();
 
+// L'appli lit des fichiers .json (site statique GitHub Pages) : en local,
+// /api/fuel/latest.json et /app/api/... répondent comme /api/fuel/latest
+app.use((req, res, next) => {
+  if (/^\/(app\/)?api\//.test(req.path)) {
+    req.url = req.url.replace(/^\/app\/api\//, '/api/').replace(/\.json(?=$|\?)/, '');
+  }
+  next();
+});
+
 // Routes API
 app.use('/api/fuel', fuelRouter(db));
 app.use('/api/stations', stationsRouter(db));

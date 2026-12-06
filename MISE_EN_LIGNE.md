@@ -1,5 +1,23 @@
 # Mettre Carburant Réunion en ligne (gratuit, sans carte bancaire)
 
+> **Depuis décembre 2026, l'appli est publiée sur GitHub Pages, plus sur Render.**
+> Adresse : **https://svperman.github.io/Carburant-/**
+>
+> Réglages à faire une seule fois :
+> 1. Dépôt public : GitHub → dépôt → **Settings → General → Danger Zone → Change visibility → Public**
+>    (GitHub Pages est gratuit seulement pour les dépôts publics).
+> 2. **Settings → Pages → Build and deployment → Source : « GitHub Actions »**.
+> 3. Onglet **Actions → « Site GitHub Pages » → Run workflow** pour la première publication.
+>
+> Ensuite tout est automatique : l'Action « Prix mensuels » (8 h et 16 h à La Réunion)
+> met à jour les prix puis republie le site. Il n'y a plus de serveur : les données sont des
+> fichiers (`api/fuel/latest.json`, `api/fuel/history.json`, `api/stations.json`), donc plus
+> de réveil de 30 à 60 s, mais plus de notifications push envoyées par un serveur (l'appli
+> prévient toujours, à son ouverture, quand les prix ont changé).
+> Le service Render peut être supprimé (tableau de bord Render → service → Settings → Delete).
+> Les sections 1 et 3 ci-dessous ne servent plus que pour l'historique ; le serveur Express
+> reste utilisable en local (`npm start`).
+
 ## 1. Le serveur sur Render
 
 1. Crée un compte sur https://render.com avec **« Sign in with GitHub »**.

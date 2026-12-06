@@ -18,6 +18,8 @@ jobs:
   geocode:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      pousse: ${{ steps.enregistrer.outputs.pousse }}
     defaults:
       run:
         working-directory: mon projet/Carburant-App
@@ -50,17 +52,11 @@ jobs:
           git push
           echo "pousse=oui" >> "$GITHUB_OUTPUT"
 
-      - name: Redéployer le serveur sur Render
-        if: steps.enregistrer.outputs.pousse == 'oui'
-        env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: |
-          # Un push fait par une Action ne relance pas « Déploiement Render » :
-          # on appelle le Deploy Hook ici (voir deploy-render.yml).
-          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "::warning::Secret RENDER_DEPLOY_HOOK_URL absent : Render ne sera pas redéployé automatiquement."
-            exit 0
-          fi
-          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" > /dev/null \
-            && echo "🚀 Redéploiement demandé à Render" \
-            || echo "::warning::Appel du Deploy Hook Render échoué"
+  site:
+    needs: geocode
+    if: needs.geocode.outputs.pousse == 'oui'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site-github-pages.yml

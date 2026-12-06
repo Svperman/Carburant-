@@ -114,3 +114,7 @@ module.exports = function fuelRouter(db) {
 
   return router;
 };
+
+// Utilisés aussi par scripts/build-github-pages.js (site statique)
+module.exports.formatLatest = formatLatest;
+module.exports.FALLBACK = FALLBACK;

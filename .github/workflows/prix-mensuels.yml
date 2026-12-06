@@ -1,7 +1,7 @@
 # Récupère les nouveaux prix plafonds au début de chaque mois et les ajoute
 # à "mon projet/Carburant-App/data/price-history.json".
-# Si le fichier change, il est enregistré dans le dépôt, ce qui redéploie
-# automatiquement le serveur sur Render avec les nouveaux prix.
+# Si le fichier change, il est enregistré dans le dépôt. Ensuite le site
+# GitHub Pages est republié (site-github-pages.yml) avec les prix à jour.
 name: Prix mensuels
 
 on:
@@ -49,17 +49,12 @@ jobs:
           git push
           echo "pousse=oui" >> "$GITHUB_OUTPUT"
 
-      - name: Redéployer le serveur sur Render
-        if: steps.enregistrer.outputs.pousse == 'oui'
-        env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: |
-          # Un push fait par une Action ne relance pas « Déploiement Render » :
-          # on appelle le Deploy Hook ici (voir deploy-render.yml).
-          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "::warning::Secret RENDER_DEPLOY_HOOK_URL absent : Render ne sera pas redéployé automatiquement."
-            exit 0
-          fi
-          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" > /dev/null \
-            && echo "🚀 Redéploiement demandé à Render" \
-            || echo "::warning::Appel du Deploy Hook Render échoué"
+  # Un push fait par une Action ne relance pas d'autre Action : on republie
+  # le site ici, à chaque passage (prix et stations toujours à jour)
+  site:
+    needs: update
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site-github-pages.yml

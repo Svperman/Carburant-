@@ -12,7 +12,7 @@ export function usePriceHistory() {
   useEffect(() => {
     let active = true;
 
-    fetchJson<{ data?: PriceHistoryPoint[] }>('/api/fuel/history')
+    fetchJson<{ data?: PriceHistoryPoint[] }>('/api/fuel/history.json')
       .then(result => {
         if (active) setHistory(Array.isArray(result?.data) ? result.data : []);
       })
